@@ -1,0 +1,91 @@
+name: Publicar versão
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Número da nova versão (ex.: 0.3.35). Precisa ser maior que a anterior."
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  instaladores:
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Conferir número da versão
+        run: |
+          if ! [[ "${{ inputs.versao }}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Use o formato 0.3.35 (três números separados por ponto)."
+            exit 1
+          fi
+          npm version "${{ inputs.versao }}" --no-git-tag-version --allow-same-version
+
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+
+      - name: Baixar Cloudflare Tunnel (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          mkdir -p resources/cloudflared
+          curl -fL --retry 3 -o resources/cloudflared/cloudflared.exe \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe
+
+      - name: Baixar Cloudflare Tunnel (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p resources/cloudflared
+          curl -fL --retry 3 -o resources/cloudflared/cloudflared \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x resources/cloudflared/cloudflared
+
+      - name: Montar instalador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx electron-builder --publish never
+
+      - name: Guardar arquivos gerados
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.blockmap
+            dist/latest*.yml
+
+  publicar:
+    needs: instaladores
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: saida
+          merge-multiple: true
+
+      - name: Criar a versão no GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la saida
+          gh release create "v${{ inputs.versao }}" saida/* \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "gargoyleVTT ${{ inputs.versao }}" \
+            --notes "Instalador para Windows: gargoyleVTT-Setup-${{ inputs.versao }}.exe · Linux (Zorin): gargoyleVTT-${{ inputs.versao }}.AppImage"
