@@ -1,0 +1,68 @@
+{
+  "name": "gargoyle-vtt",
+  "productName": "gargoyleVTT",
+  "version": "0.3.34",
+  "description": "Mesa virtual 3D para Tormenta20",
+  "author": "garu",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "br.garu.gargoylevtt",
+    "productName": "gargoyleVTT",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "package.json",
+      "electron/**",
+      "build/icon.png",
+      "app/**",
+      "!app/*.xlsx",
+      "!app/*.bat",
+      "!app/*.ps1",
+      "!app/*.sh",
+      "!app/.garu-public-url"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/cloudflared",
+        "to": "cloudflared"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "gargoyleVTT",
+      "artifactName": "gargoyleVTT-Setup-${version}.${ext}"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Game",
+      "icon": "build/icon.png",
+      "artifactName": "gargoyleVTT-${version}.${ext}"
+    }
+  }
+}
