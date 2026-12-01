@@ -1,0 +1,411 @@
+{
+  "name": "Ghart",
+  "race": "Humano",
+  "origin": "Acólito",
+  "class": "Clérigo 5",
+  "level": "5",
+  "deity": "Khalmyr",
+  "age": "21 anos",
+  "attributes": [
+    {
+      "key": "For",
+      "value": "2"
+    },
+    {
+      "key": "Des",
+      "value": "2"
+    },
+    {
+      "key": "Con",
+      "value": "1"
+    },
+    {
+      "key": "Int",
+      "value": "3"
+    },
+    {
+      "key": "Sab",
+      "value": "4"
+    },
+    {
+      "key": "Car",
+      "value": "3"
+    }
+  ],
+  "pvMax": "37",
+  "pmMax": "29",
+  "defense": "16",
+  "speed": "6",
+  "size": "Médio",
+  "armorPenalty": "-3",
+  "armorLimit": "0",
+  "proficiencies": [
+    "Armas Simples",
+    "Armaduras Leves",
+    "Armaduras Pesadas",
+    "Escudos"
+  ],
+  "attacks": [
+    {
+      "name": "Florete",
+      "test": "-1",
+      "damage": "1d6+2",
+      "critical": "18",
+      "type": "Perfuração",
+      "range": "—"
+    },
+    {
+      "name": "Pique",
+      "test": "+4",
+      "damage": "1d8+2",
+      "critical": "x2",
+      "type": "Perf.",
+      "range": "-"
+    }
+  ],
+  "armors": [
+    {
+      "name": "Brunea",
+      "defense": "+5",
+      "penalty": "-2"
+    },
+    {
+      "name": "Escudo Leve",
+      "defense": "+1",
+      "penalty": "-1"
+    }
+  ],
+  "defenseBreakdown": {
+    "base": "10",
+    "agilityApplied": "0",
+    "armor": "+5",
+    "shield": "+1"
+  },
+  "skills": [
+    {
+      "name": "Acrobacia",
+      "total": "1",
+      "attribute": "DES",
+      "training": "0",
+      "other": "-3",
+      "trained": false
+    },
+    {
+      "name": "Adestramento",
+      "total": "5",
+      "attribute": "CAR",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Atletismo",
+      "total": "4",
+      "attribute": "FOR",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Atuação",
+      "total": "5",
+      "attribute": "CAR",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Cavalgar",
+      "total": "4",
+      "attribute": "DES",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Conhecimento",
+      "total": "7",
+      "attribute": "INT",
+      "training": "2",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Cura",
+      "total": "8",
+      "attribute": "SAB",
+      "training": "2",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Diplomacia",
+      "total": "5",
+      "attribute": "CAR",
+      "training": "0",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Enganação",
+      "total": "5",
+      "attribute": "CAR",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Fortitude",
+      "total": "6",
+      "attribute": "CON",
+      "training": "2",
+      "other": "1",
+      "trained": false
+    },
+    {
+      "name": "Furtividade",
+      "total": "1",
+      "attribute": "DES",
+      "training": "0",
+      "other": "-3",
+      "trained": true
+    },
+    {
+      "name": "Guerra",
+      "total": "7",
+      "attribute": "INT",
+      "training": "2",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Iniciativa",
+      "total": "6",
+      "attribute": "DES",
+      "training": "2",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Intimidação",
+      "total": "5",
+      "attribute": "CAR",
+      "training": "0",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Intuição",
+      "total": "6",
+      "attribute": "SAB",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Investigação",
+      "total": "5",
+      "attribute": "INT",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Jogatina",
+      "total": "5",
+      "attribute": "CAR",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Ladinagem",
+      "total": "1",
+      "attribute": "DES",
+      "training": "0",
+      "other": "-3",
+      "trained": false
+    },
+    {
+      "name": "Luta",
+      "total": "4",
+      "attribute": "FOR",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Misticismo",
+      "total": "5",
+      "attribute": "INT",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Nobreza",
+      "total": "5",
+      "attribute": "INT",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Ofício (Escriba)",
+      "total": "7",
+      "attribute": "INT",
+      "training": "2",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Ofício (Qualquer)",
+      "total": "7",
+      "attribute": "INT",
+      "training": "2",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Percepção",
+      "total": "6",
+      "attribute": "SAB",
+      "training": "0",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Pilotagem",
+      "total": "4",
+      "attribute": "DES",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Pontaria",
+      "total": "4",
+      "attribute": "DES",
+      "training": "0",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Reflexos",
+      "total": "5",
+      "attribute": "DES",
+      "training": "0",
+      "other": "1",
+      "trained": false
+    },
+    {
+      "name": "Religião",
+      "total": "8",
+      "attribute": "SAB",
+      "training": "2",
+      "other": "0",
+      "trained": false
+    },
+    {
+      "name": "Sobrevivência",
+      "total": "8",
+      "attribute": "SAB",
+      "training": "2",
+      "other": "0",
+      "trained": true
+    },
+    {
+      "name": "Vontade",
+      "total": "9",
+      "attribute": "SAB",
+      "training": "2",
+      "other": "1",
+      "trained": true
+    }
+  ],
+  "items": [
+    "Símbolo sagrado (0 espaços)",
+    "Traje de Sacerdote (1 espaços)",
+    "Traje de viajante (0 espaços)",
+    "Florete (1 espaços)",
+    "Pique (2 espaços)",
+    "Brunea (5 espaços)",
+    "Escudo Leve (1 espaços)"
+  ],
+  "loadCurrent": "11",
+  "loadMax": "14",
+  "lift": "28",
+  "currency": "1975",
+  "powers": [
+    {
+      "title": "Andarilho Urbano",
+      "description": "Nas tavernas mais sujas e nos becos mais escuros... você está em casa. Se estiver em uma cidade, você recebe +2 na Defesa, em Enganação e em Investigação."
+    },
+    {
+      "title": "Coragem Total",
+      "description": "Você é imune a efeitos de medo, mágicos ou não. Este poder não elimina fobias raciais (como o medo de altura dos minotauros)."
+    },
+    {
+      "title": "Devoto Fiel",
+      "description": "Você se torna devoto de um deus maior. Veja as regras de devotos na página 96. Ao contrário de devotos normais, você recebe dois poderes concedidos por se tornar devoto, em vez de apenas um. Como alternativa, você pode cultuar o Panteão como um todo. Não recebe nenhum Poder Concedido, mas sua única obrigação e restrição é não usar armas cortantes ou perfurantes (porque derramam sangue, algo que clérigos do Panteão consideram proibido). Sua arma preferida é a maça e você pode canalizar energia positiva ou negativa a sua escolha (uma vez feita, essa escolha não pode ser mudada). Cultuar o Panteão conta como sua devoção."
+    },
+    {
+      "title": "Magia Sagrada/Profana",
+      "description": "Quando lança uma magia divina que causa dano, você pode gastar +1 PM. Se fizer isso, muda o tipo de dano da magia para luz (se sua divindade canaliza energia positiva) ou trevas (se canaliza energia negativa)."
+    },
+    {
+      "title": "Magias",
+      "description": "Você pode lançar magias divinas de 1º círculo. A cada quatro níveis, pode lançar magias de um círculo maior (2º círculo no 5º nível, 3º círculo no 9º nível e assim por diante). Você começa com três magias de 1º círculo. A cada nível, aprende uma magia de qualquer círculo que possa lançar. Seu atributo-chave para lançar magias é Sabedoria e você soma sua Sabedoria no seu total de PM. Veja o Capítulo 4 para as regras de magia."
+    },
+    {
+      "title": "Medicina",
+      "description": "Você pode gastar uma ação completa para fazer um teste de Cura (CD 15) em uma criatura. Se você passar, ela recupera 1d6 PV, mais 1d6 para cada 5 pontos pelos quais o resultado do teste exceder a CD (2d6 com um resultado 20, 3d6 com um resultado 25 e assim por diante). Você só pode usar este poder uma vez por dia numa mesma criatura."
+    },
+    {
+      "title": "Quebrar Encanto",
+      "description": "Você recebe +2 em testes de ataque para quebrar. Quando usa essa manobra, você pode gastar 2 PM. Se você acertar o ataque, o item e seu portador sofrem o efeito de Dissipar Magia, usando o resultado do teste de quebrar como teste de Misticismo e CD para resistir."
+    },
+    {
+      "title": "Símbolo Sagrado Energizado",
+      "description": "Você pode gastar uma ação de movimento e 1 PM para fazer uma prece e energizar seu símbolo sagrado até o fim da cena. Um símbolo sagrado energizado emite uma luz dourada ou prateada (se sua divindade canaliza energia positiva) ou púrpura ou avermelhada (se canaliza energia negativa) que ilumina como uma tocha. Enquanto você estiver empunhando um símbolo sagrado energizado, o custo em PM para lançar suas magias divinas diminui em 1."
+    },
+    {
+      "title": "Surto Heroico",
+      "description": "Uma vez por rodada, você pode gastar 5 PM para realizar uma ação padrão ou de movimento adicional."
+    },
+    {
+      "title": "Versátil",
+      "description": "Você se torna treinado em duas perícias a sua escolha (não precisam ser da sua classe). Você pode trocar uma dessas perícias por um poder geral a sua escolha."
+    }
+  ],
+  "spells": [
+    {
+      "title": "Arma Espiritual (1º, Conv, Padrão, Pessoal, Cena, 1PM)",
+      "description": "Você invoca a arma preferida de sua divindade (caso sua divindade possua uma), que surge flutuando a seu lado. Uma vez por rodada, quando você sofre um ataque corpo a corpo, pode usar uma reação para que a arma cause automaticamente 2d6 pontos de dano do tipo da arma - por exemplo, uma espada longa causa dano de corte - no oponente que fez o ataque. Esta magia se dissipa se você morrer."
+    },
+    {
+      "title": "Bênção (1º, Encan, Padrão, Curto, Cena, 1PM)",
+      "description": "Abençoa seus aliados, que recebem +1 em testes de ataque e rolagens de dano. Bênção anula Perdição."
+    },
+    {
+      "title": "Bofetada de Nimb (1º, Evoc, Padrão, Curto, Instantânea, 1PM)",
+      "description": "Uma mão mágica surge diante do alvo e o esbofeteia na face, ou em outra parte vulnerável, desaparecendo em seguida. O golpe não causa dano, mas é bastante humilhante. Se o alvo falhar na resistência, fica desprevenido por 1 rodada e vulnerável; se passar, fica apenas vulnerável por 1 rodada."
+    },
+    {
+      "title": "Controlar Plantas (1º, Trans, Padrão, Curto, Cena, 1PM)",
+      "description": "Esta magia só pode ser lançada em uma área com vegetação. As plantas se enroscam nas criaturas da área. Aquelas que falharem na resistência ficam enredadas. Uma vítima pode se libertar com uma ação padrão e um teste de Acrobacia ou Atletismo. Além disso, a área é considerada terreno difícil. No início de seus turnos, a vegetação tenta enredar novamente qualquer criatura na área, exigindo um novo teste de Reflexos."
+    },
+    {
+      "title": "Euforia de Valkaria (1º, Encan, Padrão, Pessoal, Cena, 1PM)",
+      "description": "Esta magia enche o alvo de disposição, apagando o medo (e bom senso) em seu coração e impedindo-o de ser intimidado por desafios árduos. O alvo se torna imune a medo e recebe +1 em testes de ataque quando luta em desvantagem (um encontro contra o dobro de inimigos que seu grupo, ou com ND maior que o do grupo)."
+    },
+    {
+      "title": "Flecha de Luz (1º, Evoc, Padrão, Médio, Instantânea, 1PM)",
+      "description": "Esta magia lança uma flecha luminosa contra o alvo, que sofre 2d8+2 pontos de dano de luz e fica ofuscado por 1 rodada. Passar no teste de resistência reduz o dano à metade e evita a condição."
+    },
+    {
+      "title": "Fúria dos Antepassados (1º, Evoc, Padrão, Curto, Instantânea, 1PM)",
+      "description": "Para aqueles devotados a Lin-Wu, respeito aos ancestrais é algo levado muito a sério - pois no além-vida, eles podem julgar suas ações e trazer fortuna ou desgraça. Esta magia invoca a alma de um antepassado da vítima para acusá-la de erros passados e trazer punição. O alvo sofre 1d6 pontos de dano psíquico e 1d6 pontos de dano de luz e fica pasmo por 1 rodada (apenas na primeira vez que é alvo desta magia na cena). Se passar no teste de resistência, sofre apenas metade do dano e evita a condição."
+    }
+  ]
+}

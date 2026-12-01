@@ -1,0 +1,151 @@
+gargoyleVTT — alpha release 0.3.12
+Combate em turnos, iniciativa, deslocamento, PV/PM e dados 3D
+
+INICIAR
+1. Extraia o ZIP para uma pasta nova; exporte o backup da sua sessão antiga.
+2. Windows: execute INICIAR_MESA_ONLINE.bat; Linux: iniciar_mesa_online.sh.
+3. Você precisa ter Node.js 18+ instalado. Na primeira inicialização, o iniciador
+   temporário baixa/configura o túnel conforme a versão anterior.
+4. Abra o VTT, monte um mapa e adicione miniaturas. Vincule fichas quando quiser
+   utilizar os valores de Iniciativa, PV, PM e Deslocamento.
+5. A barra de COMBATE fica no alto, abaixo das categorias do menu.
+
+INICIATIVA
+- Apenas o mestre inicia, encerra, remove personagens e passa o turno.
+- Iniciar combate rola 1d20 para cada miniatura de Jogador, NPC e Inimigo.
+  Objetos e miniaturas marcadas como mortas não entram na ordem.
+- Com ficha vinculada, soma o modificador da perícia Iniciativa.
+- Resultados são ordenados do maior para o menor e exibidos na barra e no chat.
+- Um novo combate gera nova iniciativa; a rodada avança ao passar pelo último.
+
+MOVIMENTAÇÃO EM COMBATE
+- Clique na miniatura do turno ativo, então clique numa célula destacada.
+- Uma área forte (30% da cor do grid) mostra os passos do deslocamento normal.
+- Uma área fraca (10%) mostra os passos restantes até o limite dobrado.
+- Cada passo consome uma célula. Sem movimentos restantes, espere seu próximo turno.
+- O mapa usa 1,5 m por quadrado. Caminho ortogonal (4 direções); não pode cruzar
+  miniaturas. Ainda não inclui terreno difícil, deslocamento diagonal ou voo.
+- O mestre pode movimentar o combatente ativo; os jogadores somente seus tokens.
+- Fora do combate a movimentação habitual permanece disponível, sem destaque.
+- O mestre pode desfazer ou refazer até 50 ações de combate (movimentos, turnos,
+  alterações na iniciativa e rotação).
+
+NOVO HUD DE MINIATURAS
+- Em vez do anel de vida, fichas vinculadas mostram uma barra vermelha de PV e
+  uma azul de PM acima do nome e da classe. Os valores vêm da ficha.
+
+ROLAGENS DE DADOS
+- Uma nova rolagem substitui os dados anteriores.
+- Botão direito no tabuleiro remove os dados visíveis, também na sala online.
+- Iniciativa é resolvida no servidor e informada no chat, sem criar até dezenas
+  de modelos 3D no tabuleiro ao mesmo tempo.
+
+MULTIPLAYER
+- A ordem de iniciativa, passos gastos e permissões são validados no servidor.
+- O mestre pode mover os personagens ativos atribuídos a outros jogadores.
+- O histórico de ações de combate fica na memória da sala, não é persistido
+  depois que o servidor é encerrado. Exporte sua sessão regularmente.
+
+CATÁLOGO
+- Utiliza exclusivamente os 1.821 registros da nova planilha, busca, filtros, pré-requisitos,
+  botões Adicionar/Comprar e demais funções da Alpha 0.2.4.
+
+TESTES E LIMITAÇÕES
+- Testados: sintaxe JS, integração WebSocket entre cliente/mestre, iniciativa,
+  validação de permissões, limite de passos, avanço de rodada, undo/redo e dados.
+- Conferida a disposição estática do painel em desktop e celular.
+- A renderização real em WebGL e uma sessão em dois navegadores reais ainda
+  precisam ser confirmadas no computador do usuário.
+- O programa mantém a dependência web do Three.js CDN existente anteriormente.
+
+
+ALPHA 0.3.2 — Ajustes de interface
+- Ao selecionar uma miniatura, a janela de personalização aparece recolhida à direita.
+  Clique em Editar para expandir e Recolher para ocultar os campos; × remove a seleção.
+- Em telas largas, a barra de combate fica na mesma linha da navegação.
+- Ao iniciar o combate, as iniciativas oficiais são reveladas após uma animação visual.
+  A rolagem continua sendo calculada uma única vez e validada pelo servidor.
+
+
+FICHAS PDF — ALPHA 0.3.2
+- Abra Fichas e clique em Enviar ficha PDF. O VTT importa os campos preenchidos de uma ficha Tormenta 20 em PDF AcroForm, como a ficha de Ghart.
+- Para substituir, use Substituir PDF na biblioteca ou no cabeçalho da ficha. Os vínculos de miniatura e as permissões não mudam.
+- Para excluir, use Excluir na biblioteca ou no cabeçalho. As miniaturas vinculadas são desvinculadas.
+- Mestre: gerencia todas as fichas. Jogador: envia as suas, substitui as próprias ou compartilhadas para edição e exclui somente as próprias.
+- O PDF é lido pelo Node.js do anfitrião, que NÃO conserva o arquivo bruto: apenas os campos extraídos entram na ficha/sessão.
+- PDFs digitalizados ou achatados, sem campos preenchíveis reconhecidos, não são importados automaticamente. Use o editor manual nesses casos.
+- Limite por arquivo: 10 MB. O usuário deve abrir o VTT pelo iniciador (não em file://).
+- O servidor é temporário; o mestre deve exportar/salvar a sessão para preservar fichas entre partidas.
+
+ALPHA 0.3.6 — edição rápida
+- Abra Fichas > Poderes ou Magias e clique em Editar no registro.
+- Altere nome/descrição e salve individualmente; o catálogo original não muda.
+- Mestre e jogadores autorizados podem editar. Online, a alteração é validada
+  pelo servidor e anunciada no chat. Edições conflitantes são rejeitadas.
+
+Alpha 0.3.6: revisão visual unificada. Sem mudanças de protocolo ou formato de sessão.
+
+Alpha 0.3.6: catálogo substituído integralmente por Tormenta20_Banco_de_Dados_atualizado.xlsx. Não usa importações de catálogo antigas. Fichas existentes são preservadas. Raças, classes, origens e divindades ficam em referencias-t20.json, fora do catálogo adicionável.
+
+
+ALPHA 0.3.11 — Dados e resultado
+- Física de corpos rígidos: gravidade, colisões entre poliedros e chão, atrito,
+  impulso angular e limites da mesa. Trajetórias calculadas a 120 Hz.
+- Sorteio uniforme com aleatoriedade criptográfica; a numeração é preparada
+  antes da animação para corresponder à face sorteada, sem forçar sua rotação
+  para o resultado durante a queda. Pequeno ajuste numérico final de repouso.
+- Resultado central após a rolagem: ouro para face máxima, vermelho para
+  mínima, neutro para outras faces e âmbar para extremos mistos.
+- Os efeitos usam a face natural, não o total com modificadores.
+- Testes numéricos e de interface isolada concluídos. WebGL completo e
+  multiplayer em navegadores reais ainda precisam ser validados.
+- Não há colisão física com miniaturas. Não exige novas instalações.
+
+Alpha 0.3.11 — atalhos de mesa
+WASD/setas: mover; Q/E: girar 90 graus; C: câmera; I: inventário; duplo clique: ficha vinculada; X: guardar; K: marcar morta (X/K somente mestre).
+
+0.3.11: identificação dos dados oculta até o repouso; resultado ampliado e com contorno de contraste.
+
+Resultado 0.3.11: contorno transparente e centralização óptica dos algarismos via SVG.
+
+0.3.12: resultado dos dados reposicionado para a região superior central.
+
+Alpha 0.3.19: movimento de combate por percurso de células; diagonais custam 2, sem atravessar quinas bloqueadas. Animação de 330 ms por passo ortogonal e 465 ms por diagonal.
+
+Alpha 0.3.20 — Réguas
+Abra Réguas e escolha Reta, Círculo ou Cone. Arraste entre os centros de dois quadrados; a medição permanece até iniciar outra ou encerrar a ferramenta. Esc ou Encerrar medição volta aos controles normais. O círculo mede o raio e o cone tem abertura de 90 graus. Distância geométrica (não o custo de deslocamento em combate): 1 quadrado = 1,5 m. O rótulo mostra a menor categoria de alcance normal compatível e, quando aplicável, os alcances estendidos com -5 no teste de ataque. As réguas são locais e não alteram as fichas, o combate ou a sessão; não são transmitidas para os demais jogadores. As formas usam a cor do tema e são recortadas nos limites do tabuleiro.
+
+
+Alpha 0.3.21 — Relevo
+Mapa > Relevo: importe uma imagem, escolha Padrão ou Urbano e clique Gerar relevo.
+Voltar ao plano remove a geometria sem remover a imagem. Ajuste parâmetros antes de gerar.
+No modo urbano, Corrigir volumes permite editar, adicionar e excluir blocos. O terreno é sincronizado e salvo na sessão. Trocar a imagem ou recriar o tabuleiro remove o relevo anterior.
+O relevo é visual: não cria obstáculos de combate, não muda custos ou alcance, e a física de dados continua planar com compensação visual de altura.
+
+Alpha 0.3.22 — Correção de visibilidade da seção Relevo na aba Mapa.
+
+Alpha 0.3.23 — Sliders de geração de relevo (Padrão e Urbano), com valor numérico visível. Clique em Gerar relevo para aplicar.
+
+Alpha 0.3.25 — Modo Padrão poligonal: platôs por quadrado, faces verticais e slider de altura dos degraus. Importe um mapa e gere novamente. Sessões de relevo suave antigas permanecem compatíveis até serem regeneradas. O modo Urbano e as regras de combate não mudam.
+
+Alpha 0.3.25: rampas automáticas no relevo Padrão. Controle Rampas (0–100%) seleciona transições elegíveis de um degrau; 0 mantém somente platôs. Sessões antigas preservam o relevo sem rampas. A elevação continua visual.
+
+
+Alpha 0.3.26 — Câmera Tática (FFT) ortográfica com elevação de 35,26 graus. Arraste horizontalmente para girar, use scroll para zoom. Ajustes > Câmera do d20: preferência local, inicialmente ativa; segue as rolagens reais, destaca 20 natural e restaura a câmera. Clique no mapa ou mova a câmera para cancelar o efeito. Cortes da câmera dinâmica: 7,5–12,5 s (mini grande: 9,5–14,5 s).
+
+Alpha 0.3.27 — Hexágono do resultado preenchido com a cor do dado (62% de opacidade). Câmera do d20 aproxima nos últimos 500 ms da trajetória, com distância cerca de 11% maior e efeito de 20 natural preservado.
+
+Alpha 0.3.28 — Câmera do d20 em duas fases: pré-aproximação suave nos últimos 2 s, zoom rápido a partir do último segundo. Mantém distância final, efeitos críticos e retorno da versão anterior.
+
+
+Alpha 0.3.30 — Relevo urbano manual: edição liga/desliga, Objeto2, rampas conectadas, F/X e Ctrl+Z no modo de edição.
+
+Alpha 0.3.31 — Editor natural e biblioteca de mapas.
+Mapa > Relevo > Padrão: gere relevo ou ligue a edição a partir do plano. Selecione Elevar, Baixar, Nivelar ou Zerar e arraste sobre células. O slider indica o incremento ou altura alvo em metros. F edita uma célula sob o mouse; X zera; Ctrl+Z desfaz. As rampas automáticas são recalculadas com os novos níveis. Desligar edição preserva o terreno.
+Mapa > Mapas salvos: nomeie e guarde o mapa atual (imagem, fundo, tamanho, grid, clima, horário, relevo e minis no tabuleiro). Carregue ou exclua pela lista; salvar com o mesmo nome permite atualizar. A biblioteca é IndexedDB local, separada das sessões. Use sempre o mesmo navegador, perfil e endereço do VTT. Excluir um mapa da biblioteca não exclui o cenário aberto. Trocar mapas substitui as minis ativas; guarde o mapa atual antes. Fichas existentes e seus PV/PM atuais são preservados; fichas vinculadas ausentes podem ser recuperadas do mapa. A troca online é exclusiva do mestre e só é permitida fora do combate.
+
+Alpha 0.3.34 — Aba Mapa: subabas Mapa, Relevo, Cenário e Ambiente; biblioteca com miniaturas JPEG; edição urbana inicia pela ferramenta selecionada.
+
+Alpha 0.3.34 — Limpeza de textos e interface.
+
+Personalização: Dados > Personalizar. Aparência salva no navegador e compartilhada nas rolagens.

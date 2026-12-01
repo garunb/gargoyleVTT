@@ -1,0 +1,2360 @@
+{
+  "Raças": [
+    {
+      "Raça": "Suraggel (Aggelus)",
+      "Atributos": "Sabedoria +2, Carisma +1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Herança Divina; Luz Sagrada",
+      "Conta como": "Suraggel, Aggelus",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Anão",
+      "Atributos": "Constituição +2, Sabedoria +1, Destreza –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "6m",
+      "Habilidades de raça": "Conhecimento das Rochas; Devagar e Sempre; Tradição de Heredrimm; Duro como Pedra",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Dahllan",
+      "Atributos": "Sabedoria +2, Destreza +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Amiga das Plantas; Armadura de Allihanna; Empatia Selvagem",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Elfo",
+      "Atributos": "Inteligência +2, Destreza +1, Constituição –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "12m",
+      "Habilidades de raça": "Graça de Glórienn; Sangue Mágico; Sentidos Élficos",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Goblin",
+      "Atributos": "Destreza +2, Inteligência +1, Carisma –1",
+      "Tamanho": "Pequeno",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Engenhoso; Espelunqueiro; Peste Esguia; Rato das Ruas",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Lefou",
+      "Atributos": "Carisma –1, +1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Cria da Tormenta; Deformidade",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Minotauro",
+      "Atributos": "Força +2, Constituição +1, Sabedoria –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Chifres; Couro Rígido; Faro; Medo de Altura",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Qareen",
+      "Atributos": "Carisma +2, Inteligência +1, Sabedoria –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Desejos; Resistência Elemental; Tatuagem mística",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Golem",
+      "Atributos": "Força +2, Constituição +1, Carisma –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "6m",
+      "Habilidades de raça": "Canalizar Reparos; Chassi; Criatura Artificial; Espírito Elemental; Sem Origem",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Hynne",
+      "Atributos": "Destreza +2, Carisma +1, Força –1",
+      "Tamanho": "Pequeno",
+      "Deslocamento": "6m",
+      "Habilidades de raça": "Arremessador; Pequeno e Rechonchudo; Sorte Salvadora",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Humano",
+      "Atributos": "+1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Versátil",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Kliren",
+      "Atributos": "Inteligência +2, Carisma +1, Força –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Híbrido; Engenhosidade; Ossos Frágeis; Vanguardista",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Medusa",
+      "Atributos": "Destreza +2, Carisma +1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Cria de Megalokk; Natureza Venenosa; Olhar Atordoante",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Osteon",
+      "Atributos": "Constituição –1, +1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "Varia (ver habilidades)",
+      "Habilidades de raça": "Armadura Óssea; Memória Póstuma; Natureza Esquelética",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Sereia",
+      "Atributos": "+1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Canção dos Mares; Mestre do Tridente; Transformação Anfíbia",
+      "Conta como": "Sereia/Tritão",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Sílfide",
+      "Atributos": "Carisma +2, Destreza +1, Força –2",
+      "Tamanho": "Minúsculo",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Asas de Borboleta; Espírito da Natureza; Magia das Fadas",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Suraggel (Sulfure)",
+      "Atributos": "Destreza +2, Inteligência +1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Herança Divina; Sombras Profanas",
+      "Conta como": "Suraggel, Sulfure",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Trog",
+      "Atributos": "Constituição +2, Força +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Mau Cheiro; Mordida; Reptiliano; Sangue Frio",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Raça": "Bugbear",
+      "Atributos": "Força +2, Destreza +1, Carisma –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Empunhadura Poderosa; Saborear Pavor; Sentidos de Predador",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Centauro",
+      "Atributos": "Sabedoria +2, Força +1, Inteligência –1",
+      "Tamanho": "Grande",
+      "Deslocamento": "12m",
+      "Habilidades de raça": "Avantajado; Cascos; Ginete Natural; Medo de Altura",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Ceratops",
+      "Atributos": "Constituição +2, Força +1, Destreza –1, Inteligência –1",
+      "Tamanho": "Grande",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Chifres; Papel Tribal; Paquiderme; Medo de Altura",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Elfo-do-Mar",
+      "Atributos": "Destreza +2, Constituição +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Arsenal Oceano; Cria das Águas; Dependência de Água",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Fintroll",
+      "Atributos": "Inteligência +2, Constituição +1, Força –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Corpo Vegetante; Presença Arcana; Regeneração Vegetal; Intolerância à Luz",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Gnoll",
+      "Atributos": "Constituição +2, Sabedoria +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Faro; Mordida; Oportunista; Rendição",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Golem Desperto",
+      "Atributos": "Força +1, Carisma –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "Varia (ver habilidades)",
+      "Habilidades de raça": "Criatura Artificial; Sem Origem; Chassi; Fonte de Energia",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Harpia",
+      "Atributos": "Destreza +2, Carisma +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Asas de Abutre; Cria de Masmorra; Grito Aterrorizante; Pés Rapaantes",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Hobgoblin",
+      "Atributos": "Constituição +2, Destreza +1, Carisma –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Arte da Guerra; Metalurgia Hobgoblin; Táticas de Guerrilha",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Kaijin",
+      "Atributos": "Força +2, Constituição +1, Carisma –2",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Couraça Rúbea; Cria de Tormenta; Disforme; Terror Vivo; Longevidade",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Kallyanach",
+      "Atributos": "+2 em um atributo à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Herança Dracônica; Bênção de Kallyadranoch",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Kappa",
+      "Atributos": "Destreza +2, Constituição +1, Carisma –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Alma da Água; Carapaça Kappa; Cura das Águas; Tigela d'Água",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Kobolds",
+      "Atributos": "Destreza +2, Força –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Ajuntamento Escamoso; Praga Monstruosa; Sensibilidade a Luz; Talentos do Bando",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Meio-Orc",
+      "Atributos": "Força +2, +1 em um atributo à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Adaptável; Criatura das Profundezas; Sangue Orc",
+      "Conta como": "Orc",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Minauro",
+      "Atributos": "Força +1, +1 em dois atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Faro; Mente Aberta; Plurivalente",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Moreau",
+      "Atributos": "+1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "Varia (ver habilidades)",
+      "Conta como": "Humano",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Nagah",
+      "Atributos": "Força +1, Destreza +1, Constituição +1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Cauda; Inocência Dissimulada; Presentes de Sszzaas; Fraquezas Ofídicas",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Nezumi",
+      "Atributos": "Constituição +2, Destreza +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Empunhadura Poderosa; Pequeno, Mas Não Medrão; Roedor; Sentidos Murídeos; Longevidade; Devotos",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Ogro",
+      "Atributos": "Força +3, Constituição +2, Inteligência –1, Carisma –1",
+      "Tamanho": "Grande",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "...Maior a Porrada!; Camada de Ingenuidade; Quanto Maior o Tamanho...",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Orc",
+      "Atributos": "Força +2, Constituição +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Feroz; Habitante das Cavernas; Vigor Brutal",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Pteros",
+      "Atributos": "Sabedoria +2, Destreza +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Ligação Natural; Mãos Rudimentares; Pés Rapinantes; Senhor dos Céus; Sentidos Rapinantes",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Soterrado",
+      "Atributos": "Constituição –1, +1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "Varia (ver habilidades)",
+      "Habilidades de raça": "Abraço Gélido; Esquife de Gelo; Memória Póstuma; Natureza Esquelética",
+      "Conta como": "Osteon",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Tabrachi",
+      "Atributos": "Constituição +2, Força +1, Carisma –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Batráquio; Linguarudo; Saltador",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Tengu",
+      "Atributos": "Destreza +2, Inteligência +1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Asas Desorientadoras; Caminhante do Céu; Espírito Corvino",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Trog Anão",
+      "Atributos": "Constituição +2, Força +1, Destreza –1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "6m",
+      "Habilidades de raça": "Mau Cheiro; Mordida; Quase Anão; Sangue Frio",
+      "Conta como": "Trog",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Velocis",
+      "Atributos": "Destreza +2, Sabedoria +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "12m",
+      "Habilidades de raça": "Através de Espinheiros; Sentidos Selvagens; Velocista da Planície",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Voracis",
+      "Atributos": "Destreza +2, Constituição +1, Inteligência –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Garras; Rainha da Selva; Sentidos Selvagens",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Yidishan",
+      "Atributos": "Carisma –2, +1 em três atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "Varia (ver habilidades)",
+      "Habilidades de raça": "Híbrido Mecânico; Natureza Orgânica; Peças Metálicas",
+      "Publicação": "Ameaças de Arton"
+    },
+    {
+      "Raça": "Duende",
+      "Atributos": "+1 em dois atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "Varia (ver habilidades)",
+      "Habilidades de raça": "Tipo de Criatura; Aversão a Ferro; Aversão a Sinos",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Raça": "Eiradaan",
+      "Atributos": "Sabedoria +2, Carisma +1, Força –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Essência Feérica; Magia Instintiva; Sentidos Místicos; Canção da Melancolia",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Raça": "Galokk",
+      "Atributos": "Força +1, Constituição +1, Carisma –1, +1 em um atributo à escolha",
+      "Tamanho": "Grande",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Força dos Titãs; Meio-Gigante; Infância entre os Pequenos",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Raça": "Meio-Elfo",
+      "Atributos": "Inteligência +1, +1 em dois atributos à escolha",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Ambição Herdada; Entre Dois Mundos; Sangue Élfico",
+      "Conta como": "Elfo",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Raça": "Sátiro",
+      "Atributos": "Carisma +2, Destreza +1, Sabedoria –1",
+      "Tamanho": "Médio",
+      "Deslocamento": "9m",
+      "Habilidades de raça": "Festeiro Feérico; Instrumentista Mágico; Marrada; Pernas Caprinas",
+      "Publicação": "Heróis de Arton"
+    }
+  ],
+  "Classes": [
+    {
+      "Classe": "Arcanista",
+      "PV inicial": 8,
+      "PV por nível": 2,
+      "PM por nível": 6,
+      "Perícias obrigatórias": "Misticismo e Vontade",
+      "Perícias à escolha": "2 entre: Conhecimento, Diplomacia, Enganação, Guerra, Iniciativa, Intimidação, Intuição, Investigação, Nobreza, Ofício (Qualquer), Percepção",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Magias; 20º – Alta Arcana",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Bárbaro",
+      "PV inicial": 24,
+      "PV por nível": 6,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta e Fortitude",
+      "Perícias à escolha": "4 entre: Adestramento, Atletismo, Cavalgar, Iniciativa, Intimidação, Ofício (Qualquer), Percepção, Pontaria, Sobrevivência, Vontade",
+      "Proficiências": "Escudos, Armaduras Leves, Armas Marciais, Armas Simples",
+      "Habilidades de classe": "1º – Fúria; 3º – Instinto Selvagem; 5º – Resistência a Dano; 20º – Fúria Titânica",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Bardo",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Atuação e Reflexos",
+      "Perícias à escolha": "6 entre: Acrobacia, Cavalgar, Conhecimento, Diplomacia, Enganação, Furtividade, Iniciativa, Intuição, Investigação, Jogatina, Ladinagem, Luta, Misticismo, Nobreza, Percepção, Pontaria, Vontade",
+      "Proficiências": "Armas Simples, Armaduras Leves, Armas Marciais",
+      "Habilidades de classe": "1º – Inspiração; 1º – Magias; 2º – Eclético; 20º – Artista Completo",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Bucaneiro",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta ou Pontaria; Reflexos",
+      "Perícias à escolha": "4 entre: Acrobacia, Atletismo, Atuação, Enganação, Fortitude, Furtividade, Iniciativa, Intimidação, Jogatina, Luta, Ofício (Qualquer), Percepção, Pilotagem, Pontaria",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armas Simples",
+      "Habilidades de classe": "1º – Audácia; 1º – Insolência; 2º – Evasão; 3º – Esquiva Sagaz; 5º – Panache; 10º – Evasão Aprimorada; 20º – Sorte de Nimb",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Caçador",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Luta ou Pontaria; Sobrevivência",
+      "Perícias à escolha": "6 entre: Adestramento, Atletismo, Cavalgar, Cura, Fortitude, Furtividade, Iniciativa, Investigação, Luta, Ofício (Qualquer), Percepção, Pontaria, Reflexos",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Marca da Presa; 1º – Rastreador; 3º – Explorador; 5º – Caminho do Explorador; 20º – Mestre Caçador",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Cavaleiro",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta e Fortitude",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Cavalgar, Diplomacia, Guerra, Iniciativa, Intimidação, Nobreza, Percepção, Vontade",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armaduras Pesadas, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Código de Honra; 1º – Baluarte; 2º – Duelo; 5º – Caminho do Cavaleiro; 11º – Resoluto; 20º – Bravura Final",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Clérigo",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 5,
+      "Perícias obrigatórias": "Religião e Vontade",
+      "Perícias à escolha": "2 entre: Conhecimento, Cura, Diplomacia, Fortitude, Iniciativa, Intuição, Luta, Misticismo, Nobreza, Ofício (Qualquer), Percepção",
+      "Proficiências": "Armas Simples, Armaduras Leves, Armaduras Pesadas, Escudos",
+      "Habilidades de classe": "1º – Devoto Fiel; 1º – Magias; 20º – Mão da Divindade",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Druida",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Sobrevivência e Vontade",
+      "Perícias à escolha": "4 entre: Adestramento, Atletismo, Cavalgar, Conhecimento, Cura, Fortitude, Iniciativa, Intuição, Luta, Misticismo, Ofício (Qualquer), Percepção, Religião",
+      "Proficiências": "Armas Simples, Armaduras Leves, Escudos",
+      "Habilidades de classe": "1º – Devoto Fiel; 1º – Empatia Selvagem; 1º – Magias; 2º – Caminho dos Ermos; 20º – Força da Natureza",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Guerreiro",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta ou Pontaria; Fortitude",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Cavalgar, Guerra, Iniciativa, Intimidação, Luta, Ofício (Qualquer), Percepção, Pontaria, Reflexos",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armaduras Pesadas, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Ataque Especial; 3º – Durão; 6º – Ataque Extra; 20º – Campeão",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Inventor",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Ofício (Qualquer) e Vontade",
+      "Perícias à escolha": "4 entre: Conhecimento, Cura, Diplomacia, Fortitude, Iniciativa, Investigação, Luta, Misticismo, Ofício (Qualquer), Pilotagem, Percepção, Pontaria",
+      "Proficiências": "Armaduras Leves, Armas Simples",
+      "Habilidades de classe": "1º – Engenhosidade; 1º – Protótipo; 2º – Fabricar Item Superior; 3º – Comerciante; 7º – Encontrar Fraqueza; 9º – Fabricar Item Mágico; 11º – Olho do Dragão; 20º – Obra-Prima",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Ladino",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Ladinagem e Reflexos",
+      "Perícias à escolha": "8 entre: Acrobacia, Atletismo, Atuação, Cavalgar, Conhecimento, Diplomacia, Enganação, Furtividade, Iniciativa, Intimidação, Intuição, Investigação, Jogatina, Luta, Ofício (Qualquer), Percepção, Pontaria, Pilotagem",
+      "Proficiências": "Armaduras Leves, Armas Simples",
+      "Habilidades de classe": "1º – Ataque Furtivo; 1º – Especialista; 2º – Evasão; 4º – Esquiva Sobrenatural; 8º – Olhos nas Costas; 10º – Evasão Aprimorada; 20º – A Pessoa Certa para o Trabalho",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Lutador",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta e Fortitude",
+      "Perícias à escolha": "4 entre: Acrobacia, Adestramento, Atletismo, Enganação, Furtividade, Iniciativa, Intimidação, Ofício (Qualquer), Percepção, Pontaria, Reflexos",
+      "Proficiências": "Armaduras Leves, Armas Simples",
+      "Habilidades de classe": "1º – Briga; 1º – Golpe Relâmpago; 3º – Casca Grossa; 5º – Golpe Cruel; 9º – Golpe Violento; 20º – Dono da Rua",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Nobre",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Diplomacia ou Intimidação; Vontade",
+      "Perícias à escolha": "4 entre: Adestramento, Atuação, Cavalgar, Conhecimento, Diplomacia, Enganação, Fortitude, Guerra, Iniciativa, Intimidação, Intuição, Investigação, Jogatina, Luta, Nobreza, Ofício (Qualquer), Percepção, Pontaria",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armaduras Pesadas, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Autoconfiança; 1º – Espólio; 1º – Orgulho; 2º – Palavras Afiadas; 3º – Riqueza; 4º – Gritar Ordens; 5º – Presença Aristocrática; 20º – Realeza",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Paladino",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta e Vontade",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Cavalgar, Cura, Diplomacia, Fortitude, Guerra, Iniciativa, Intuição, Nobreza, Percepção, Religião",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armaduras Pesadas, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Abençoado; 1º – Código de Héroi; 1º – Golpe Divino; 2º – Cura pelas Mãos; 3º – Aura Sagrada; 5º – Bênção da Justiça; 20º – Vingador Sagrado",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Classe": "Frade",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 6,
+      "Perícias obrigatórias": "Religião e Vontade",
+      "Perícias à escolha": "4 entre: Adestramento, Atuação, Conhecimento, Cura, Diplomacia, Fortitude, Guerra, Iniciativa, Intimidação, Intuição, Investigação, Misticismo, Nobreza, Ofício (Qualquer), Percepção",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Devoto Fiel; 1º – Erudição; 1º – Magias; 2º – Versiculário; 5º – Dádiva da Fé; 20º – Solo Santificado",
+      "Publicação": "Deuses de Arton"
+    },
+    {
+      "Classe": "Treinador",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Adestramento e Vontade",
+      "Perícias à escolha": "4 entre: Atletismo, Cavalgar, Diplomacia, Guerra, Iniciativa, Intimidação, Intuição, Luta, Ofício (Qualquer), Percepção, Pontaria, Reflexos, Religião, Sobrevivência",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Direcionar; 1º – Melhor Amigo; 2º – Domar Criatura; 5º – Treino Especializado; 6º – Sincronia de Combate; 20º – Sincronia Perfeita",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Alquimista",
+      "Variante de": "Inventor",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Ofício (Alquímia) e Vontade",
+      "Perícias à escolha": "4 entre: Conhecimento, Cura, Diplomacia, Fortitude, Iniciativa, Investigação, Luta, Misticismo, Ofício (Qualquer), Pilotagem, Percepção, Pontaria",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Engenhosidade; 1º – Laboratório Pessoal; 2º – Alquimista Iniciado; 3º – Mistura Básica; 5º – Aplicação Rápida; 7º – Magia Engarrafada; 8º – Odores Alquímicos; 9º – Fabricar Emulsão; 10º – Mestre Alquimista; 11º – Bombardeio Eficiente; 20º – Pedra Filosofal",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Atleta",
+      "Variante de": "Lutador",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Atletismo e Luta",
+      "Perícias à escolha": "4 entre: Acrobacia, Adestramento, Cavalgar, Cura, Fortitude, Iniciativa, Intimidação, Ofício (Qualquer), Percepção, Pilotagem, Pontaria, Reflexos",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Briga; 1º – Façanha Atlética; 2º – Arremesso Atlético; 2º – Poderio Muscular; 3º – Casca Grossa; 5º – Mais Alto e Mais Rápido; 9º – Disciplina Atlética; 20º – Corpo Ideal",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Burguês",
+      "Variante de": "Nobre",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Diplomacia e Vontade",
+      "Perícias à escolha": "6 entre: Adestramento, Atuação, Cavalgar, Conhecimento, Diplomacia, Enganação, Fortitude, Guerra, Iniciativa, Intimidação, Intuição, Investigação, Jogatina, Luta, Nobreza, Ofício (Qualquer), Percepção, Pontaria",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Meios de Produção; 1º – Orgulho; 1º – Poder Monetário; 2º – Desmoralizar; 3º – Negociante Nato; 4º – Suborno; 5º – Ostentação; 9º – Novo Rico; 20º – Magnata",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Duelista",
+      "Variante de": "Bucaneiro",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta ou Pontaria; Reflexos",
+      "Perícias à escolha": "2 entre: Acrobacia, Atletismo, Atuação, Diplomacia, Fortitude, Iniciativa, Intimidação, Luta, Ofício (Qualquer), Percepção, Pilotagem, Pontaria",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armas Simples",
+      "Habilidades de classe": "1º – Duelo; 1º – Insolência; 2º – Escola de Duelo; 3º – Esquiva Sagaz; 4º – Truques de Capa; 10º – Técnica Avançada; 20º – Duelista Lendário",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Ermitão",
+      "Variante de": "Druida",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Sobrevivência e Vontade",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Cavalgar, Conhecimento, Cura, Fortitude, Iniciativa, Intuição, Luta, Misticismo, Ofício (Qualquer), Percepção, Religião",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Devoto Fiel; 1º – Empatia Selvagem; 1º – Magias; 3º – Sítio Sagrado; 5º – Vínculo com a Terra; 11º – Temperado pelo Clima; 20º – Eixo de Pedras",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Inovador",
+      "Variante de": "Guerreiro",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta ou Pontaria; Acrobacia",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Conhecimento, Fortitude, Guerra, Iniciativa, Intimidação, Investigação, Luta, Ofício (Qualquer), Pontaria, Reflexos",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armaduras Pesadas, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Do Bom e do Melhor; 1º – Sequência Especial; 2º – Bombardeio Sequencial; 3º – Acrobacia Defensiva; 4º – Domínio Excêntrico; 7º – Técnica Revolucionária; 20º – Estilo Único",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Machado de Pedra",
+      "Variante de": "Bárbaro",
+      "PV inicial": 24,
+      "PV por nível": 6,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta e Fortitude",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Cavalgar, Iniciativa, Intimidação, Ofício (Qualquer), Percepção, Pontaria, Sobrevivência, Vontade",
+      "Proficiências": "Armas Simples, Armaduras Leves, Escudos",
+      "Habilidades de classe": "1º – Fúria; 1º – Grunhidos; 1º – Machado de Pedra; 1º – Tanga de Peles; 2º – Fúria Primitiva; 3º – Instinto Selvagem; 5º – Resiliência Primal; 20º – Fúria Rústica",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Magimarcialista",
+      "Variante de": "Bardo",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Atuação e Luta",
+      "Perícias à escolha": "6 entre: Acrobacia, Atletismo, Cavalgar, Conhecimento, Diplomacia, Enganação, Fortitude, Guerra, Iniciativa, Jogatina, Misticismo, Reflexos",
+      "Proficiências": "Armas Simples, Armaduras Leves, Armas Marciais",
+      "Habilidades de classe": "1º – Cadência Magimarcial; 1º – Magias; 1º – Magificação; 2º – Bravado Magimarcial; 3º – Dança Defensiva; 7º – Arte Sublime; 20º – Crescendo Vitorioso",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Necromante",
+      "Variante de": "Arcanista",
+      "PV inicial": 8,
+      "PV por nível": 2,
+      "PM por nível": 6,
+      "Perícias obrigatórias": "Misticismo e Vontade",
+      "Perícias à escolha": "2 entre: Conhecimento, Cura, Diplomacia, Enganação, Fortitude, Iniciativa, Intimidação, Intuição, Investigação, Nobreza, Ofício (Qualquer), Percepção",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Caminho do Necromante; 1º – Falar com Mortos; 1º – Magias; 2º – Animar Cadáver; 3º – Necrologia; 4º – Distorção Necrótica; 5º – Necropotência; 20º – Domínio Sobre a Morte",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Santo",
+      "Variante de": "Paladino",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Religião e Vontade",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Conhecimento, Cura, Diplomacia, Fortitude, Guerra, Iniciativa, Intuição, Luta, Ofício (Qualquer), Percepção",
+      "Proficiências": "Armaduras Leves, Armas Marciais, Armaduras Pesadas, Escudos, Armas Simples",
+      "Habilidades de classe": "1º – Abençoado; 1º – Código de Héroi; 1º – Ladainha de Combate; 2º – Santo Curandeiro; 3º – Vaso do Espírito; 6º – Mártir; 8º – Pira Santa; 20º – Vingador Santificado",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Seteiro",
+      "Variante de": "Caçador",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Pontaria e Sobrevivência",
+      "Perícias à escolha": "6 entre: Adestramento, Atletismo, Cavalgar, Cura, Fortitude, Furtividade, Iniciativa, Investigação, Luta, Ofício (Qualquer), Percepção, Reflexos",
+      "Proficiências": "Armas Simples, Armaduras Leves, Armas Marciais",
+      "Habilidades de classe": "1º – Caminho do Atirador; 1º – Marca da Presa; 1º – Tiro de Supressão; 3º – Evasão; 5º – Disparo Constritor; 10º – Rajada de Flechas; 13º – Evasão Aprimorada; 15º – Sentinela; 20º – Mestre do Disparo",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Usurpador",
+      "Variante de": "Clérigo",
+      "PV inicial": 16,
+      "PV por nível": 4,
+      "PM por nível": 5,
+      "Perícias obrigatórias": "Enganação e Vontade",
+      "Perícias à escolha": "2 entre: Atuação, Conhecimento, Cura, Diplomacia, Furtividade, Iniciativa, Intimidação, Intuição, Misticismo, Nobreza, Ofício (Qualquer), Percepção, Reflexos, Religião",
+      "Proficiências": "Armas Simples, Armaduras Leves",
+      "Habilidades de classe": "1º – Inimigo dos Deuses; 1º – Magias; 1º – Usurpar; 2º – Canalização Falsa; 2º – Poder de Clérigo; 3º – Discrição Divina; 4º – Poder Capturado; 20º – Roubo Divino",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Vassalo",
+      "Variante de": "Cavaleiro",
+      "PV inicial": 20,
+      "PV por nível": 5,
+      "PM por nível": 3,
+      "Perícias obrigatórias": "Luta e Fortitude",
+      "Perícias à escolha": "2 entre: Adestramento, Atletismo, Cavalgar, Diplomacia, Guerra, Iniciativa, Intimidação, Nobreza, Percepção, Vontade",
+      "Proficiências": "Armas Simples, Armaduras Leves, Armas Marciais, Escudos",
+      "Habilidades de classe": "1º – Código de Honra; 1º – Baluarte; 1º – Jovem Pajem; 1º – Suserano; 2º – Valete; 3º – Escudeiro Aprendiz; 4º – Guarda do Castelo; 5º – Vigilante de Estradas; 5º – Caminho do Cavaleiro; 6º – Cavaleiro do Reino; 7º – Sargento do Reino; 8º – Capitão do Reino; 9º – Lorde; 10º – Barão; 11º – Visconde; 12º – Conde; 13º – Marquês; 14º – Duque; 15º – Arquiduque; 16º – Conselheiro Real; 17º – Rei Mercenário; 18º – Rei; 19º – Alto Rei; 20º – Imperador",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Classe": "Ventanista",
+      "Variante de": "Ladino",
+      "PV inicial": 12,
+      "PV por nível": 3,
+      "PM por nível": 4,
+      "Perícias obrigatórias": "Ladinagem e Reflexos",
+      "Perícias à escolha": "8 entre: Acrobacia, Atletismo, Atuação, Cavalgar, Conhecimento, Diplomacia, Enganação, Furtividade, Iniciativa, Intimidação, Intuição, Investigação, Jogatina, Nobreza, Ofício (Qualquer), Percepção, Pilotagem",
+      "Proficiências": "Armaduras Leves, Armas Simples",
+      "Habilidades de classe": "1º – Charme; 1º – Truques do Ofício; 2º – Evasão; 3º – Disfarce Elaborado; 4º – Esquiva Sobrenatural; 7º – Virar a Casaca; 8º – Olhos nas Costas; 10º – Evasão Aprimorada; 11º – Provocação Ousada; 20º – O Grande Golpe",
+      "Publicação": "Heróis de Arton"
+    }
+  ],
+  "Origens": [
+    {
+      "Origem": "Acólito",
+      "Regional": "Não",
+      "Perícias": "Cura, Religião, Vontade",
+      "Poderes": "Medicina, Membro da Igreja, Vontade de Ferro, Presente de Wynlla",
+      "Itens": "Símbolo sagrado; Traje de Sacerdote",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Amigo dos Animais",
+      "Regional": "Não",
+      "Perícias": "Adestramento, Cavalgar",
+      "Poderes": "Amigo Especial",
+      "Itens": "Cão de caça, cavalo, pônei ou trobo (escolha um).",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Amnésico",
+      "Regional": "Não",
+      "Itens": "Um ou mais itens (somando até T$ 500), aprovados pelo mestre, que podem ser uma pista misteriosa do seu passado.",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Aristocrata",
+      "Regional": "Não",
+      "Perícias": "Diplomacia, Enganação, Nobreza",
+      "Poderes": "Sangue Azul, Comandar, Presente de Wynlla",
+      "Itens": "Joia de família no valor de T$ 300; Traje da Corte",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Artesão",
+      "Regional": "Não",
+      "Perícias": "Ofício (Artesão), Vontade",
+      "Poderes": "Frutos do Trabalho, Sortudo, Presente de Wynlla",
+      "Itens": "Instrumentos de ofício (qualquer); Um item que você possa fabricar de até T$ 50",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Artista",
+      "Regional": "Não",
+      "Perícias": "Atuação, Enganação",
+      "Poderes": "Atraente, Dom artístico, Sortudo, Torcida, Presente de Wynlla",
+      "Itens": "Estojo de disfarces ou um instrumento musical a sua escolha.",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Assistente de Laboratório",
+      "Regional": "Não",
+      "Perícias": "Ofício (Alquímia), Misticismo",
+      "Poderes": "Esse Cheiro..., Venefício, Presente de Wynlla",
+      "Itens": "Instrumentos de Ofício (alquimista)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Batedor",
+      "Regional": "Não",
+      "Perícias": "Furtividade, Percepção, Sobrevivência",
+      "Poderes": "À Prova de Tudo, Estilo de Disparo, Sentidos Aguçados",
+      "Itens": "Uma arma simples ou marcial de ataque à distância à escolha (Arco Curto, Besta Leve, Azagaia, Funda, Arco Longo, Besta Pesada); Barraca; Equipamento de viagem",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Capanga",
+      "Regional": "Não",
+      "Perícias": "Luta, Intimidação",
+      "Poderes": "Confissão",
+      "Itens": "Uma arma simples corpo a corpo à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape); Tatuagem ou outro adereço de sua gangue (+1 em Intimidação)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Charlatão",
+      "Regional": "Não",
+      "Perícias": "Enganação, Jogatina",
+      "Poderes": "Alpinista Social, Aparência Inofensiva, Sortudo",
+      "Itens": "Joia falsificada (valor aparente de T$ 100, sem valor real); Estojo de disfarces",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Circense",
+      "Regional": "Não",
+      "Perícias": "Acrobacia, Atuação, Reflexos",
+      "Poderes": "Acrobático, Torcida, Truque de Mágica",
+      "Itens": "3x Bola Colorida (+1 em Atuação)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Criminoso",
+      "Regional": "Não",
+      "Perícias": "Enganação, Furtividade, Ladinagem",
+      "Poderes": "Punguista, Venefício",
+      "Itens": "Estojo de disfarces ou gazua à escolha (Estojo de disfarces, Gazua)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Curandeiro",
+      "Regional": "Não",
+      "Perícias": "Cura, Vontade",
+      "Poderes": "Médico de Campo, Medicina, Venefício, Presente de Wynlla",
+      "Itens": "2x Bálsamo restaurador; Maleta de Medicamentos",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Eremita",
+      "Regional": "Não",
+      "Perícias": "Misticismo, Religião, Sobrevivência",
+      "Poderes": "Busca Interior, Lobo Solitário",
+      "Itens": "Barraca; Equipamento de viagem",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Escravo",
+      "Regional": "Não",
+      "Perícias": "Atletismo, Fortitude, Furtividade",
+      "Poderes": "Desejo de Liberdade, Vitalidade",
+      "Itens": "Algemas; Ferramenta Pesada (mesma estatística que maça)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Estudioso",
+      "Regional": "Não",
+      "Perícias": "Conhecimento, Guerra, Misticismo",
+      "Poderes": "Palpite Fundamentado, Aparência Inofensiva, Presente de Wynlla",
+      "Itens": "Coleção de livros (+1 em Conhecimento, Guerra, Misticismo ou Nobreza, a sua escolha).",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Fazendeiro",
+      "Regional": "Não",
+      "Perícias": "Adestramento, Cavalgar, Ofício (Fazendeiro), Sobrevivência",
+      "Poderes": "Água no Feijão, Ginete",
+      "Itens": "Carroça; Ferramenta agrícola (mesmas estatísticas de uma lança); 10x Ração de Viagem; Animal não combativo (como uma galinha, porco ou ovelha)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Forasteiro",
+      "Regional": "Não",
+      "Perícias": "Cavalgar, Pilotagem, Sobrevivência",
+      "Poderes": "Cultura Exótica, Lobo Solitário",
+      "Itens": "Equipamento de viagem; Traje de Viagem Estrangeiro; Instrumento musical exótico (+1 em uma perícia de Carisma aprovada pelo mestre)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Gladiador",
+      "Regional": "Não",
+      "Perícias": "Atuação, Luta",
+      "Poderes": "Pão e Circo, Atraente, Torcida",
+      "Itens": "Uma arma marcial ou exótica à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada, Chicote, Espada Bastarda, Katana, Machado Anão, Corrente de Espinhos, Machado Táurico, Rede); Item sem valor recebido de um admirador",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Guarda",
+      "Regional": "Não",
+      "Perícias": "Investigação, Luta, Percepção",
+      "Poderes": "Detetive, Investigador, Presente de Wynlla",
+      "Itens": "Insígnia da Milícia; Apito; Uma arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Herdeiro",
+      "Regional": "Não",
+      "Perícias": "Misticismo, Nobreza, Ofício (Qualquer)",
+      "Poderes": "Herança, Comandar",
+      "Itens": "Símbolo de Herança",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Herói Camponês",
+      "Regional": "Não",
+      "Perícias": "Adestramento, Ofício (Qualquer)",
+      "Poderes": "Coração Heroico, Sortudo, Surto Heroico, Torcida",
+      "Itens": "Instrumentos de ofício ou uma arma simples à escolha (Instrumentos de ofício, Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla); Traje de Plebeu",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Marujo",
+      "Regional": "Não",
+      "Perícias": "Atletismo, Jogatina, Pilotagem",
+      "Poderes": "Passagem de Navio, Acrobático, Presente de Wynlla",
+      "Itens": "Corda",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Mateiro",
+      "Regional": "Não",
+      "Perícias": "Atletismo, Furtividade, Sobrevivência",
+      "Poderes": "Vendedor de Carcaças, Lobo Solitário, Sentidos Aguçados",
+      "Itens": "Barraca; Equipamento de viagem; Flechas (20); Arco Curto",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Membro de Guilda",
+      "Regional": "Não",
+      "Perícias": "Diplomacia, Enganação, Misticismo, Ofício (Qualquer)",
+      "Poderes": "Rede de Contatos, Foco em Perícia, Presente de Wynlla",
+      "Itens": "Gazua ou instrumentos de ofício à escolha (Gazua, Instrumentos de ofício)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Mercador",
+      "Regional": "Não",
+      "Perícias": "Diplomacia, Intuição, Ofício (Qualquer)",
+      "Poderes": "Negociação, Proficiência, Sortudo, Presente de Wynlla",
+      "Itens": "Carroça; Trobo; Mercadoria no valor de T$ 100",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Minerador",
+      "Regional": "Não",
+      "Perícias": "Atletismo, Fortitude, Ofício (Minerador)",
+      "Poderes": "Escavador, Ataque Poderoso, Sentidos Aguçados, Presente de Wynlla",
+      "Itens": "Gemas preciosas no valor de T$ 100; Picareta",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Nômade",
+      "Regional": "Não",
+      "Perícias": "Cavalgar, Pilotagem, Sobrevivência",
+      "Poderes": "Mochileiro, Sentidos Aguçados, Lobo Solitário",
+      "Itens": "Bordão; Equipamento de viagem",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Pivete",
+      "Regional": "Não",
+      "Perícias": "Furtividade, Iniciativa, Ladinagem",
+      "Poderes": "Quebra-galho, Aparência Inofensiva, Acrobático",
+      "Itens": "Gazua; Traje de Plebeu; Animal urbano (como um cão, gato, rato ou pombo)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Refugiado",
+      "Regional": "Não",
+      "Perícias": "Fortitude, Reflexos, Vontade",
+      "Poderes": "Estoico, Vontade de Ferro",
+      "Itens": "Um item estrangeiro de até T$ 100.",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Seguidor",
+      "Regional": "Não",
+      "Perícias": "Adestramento, Ofício (Qualquer)",
+      "Poderes": "Antigo Mestre, Proficiência, Surto Heroico",
+      "Itens": "Um item recebido de seu mestre de até T$ 100.",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Selvagem",
+      "Regional": "Não",
+      "Perícias": "Percepção, Reflexos, Sobrevivência",
+      "Poderes": "Vida Rústica, Lobo Solitário, Vitalidade",
+      "Itens": "Pequeno animal de estimação como um pássaro ou esquilo; Uma arma simples à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla)",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Soldado",
+      "Regional": "Não",
+      "Perícias": "Fortitude, Guerra, Luta, Pontaria",
+      "Poderes": "Influência Militar, Presente de Wynlla",
+      "Itens": "Uma arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Uniforme militar; Insígnia de seu exército",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Taverneiro",
+      "Regional": "Não",
+      "Perícias": "Diplomacia, Jogatina, Ofício (Culinária)",
+      "Poderes": "Gororoba, Proficiência, Vitalidade",
+      "Itens": "Rolo de macarrão ou martelo de carne (mesmas estatísticas de uma clava); Panela; Avental; Caneca; Pano Sujo",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Trabalhador",
+      "Regional": "Não",
+      "Perícias": "Atletismo, Fortitude",
+      "Poderes": "Esforçado, Atlético, Presente de Wynlla",
+      "Itens": "Uma ferramenta pesada (mesmas estatísticas de uma maça ou lança, a sua escolha).",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Origem": "Agricultor Sambur (Sambúrdia)",
+      "Regional": "Sim",
+      "Perícias": "Adestramento, Sobrevivência",
+      "Poderes": "Agricultor Sambur",
+      "Itens": "Lança; T$ 100",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Amazona de Hippion (Deheon, Namalkah)",
+      "Regional": "Sim",
+      "Perícias": "Cavalgar",
+      "Poderes": "Amazona de Hippion",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Cavalo de guerra (montaria)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Amoque Púrpura (Ermos Púrpuras)",
+      "Regional": "Sim",
+      "Perícias": "Intimidação",
+      "Poderes": "Amoque Púrpura",
+      "Itens": "Arma simples à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla); Estandarte da sua tribo",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Anão de Armas (Doherimm)",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Armeiro)",
+      "Poderes": "Anão de Armas",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Andarilho Ubaneri (Ubani)",
+      "Regional": "Sim",
+      "Poderes": "Andarilho Ubaneri",
+      "Itens": "Escudo Pesado; Lança; Alikunhá (parceiro iniciante)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Aprendiz de Dragoeiro (Sckharshantallas)",
+      "Regional": "Sim",
+      "Poderes": "Aprendiz de Dragoeiro",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Troféu de caça; Treckod",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Aprendiz de Drogadora (Galrasia)",
+      "Regional": "Sim",
+      "Perícias": "Cura, Ofício (Alquímia)",
+      "Poderes": "Aprendiz de Drogadora",
+      "Itens": "2x Bálsamo restaurador; 2x Poção de curar ferimentos; Maleta de medicamentos",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Aristocrata Dai'zenshi (Tamu-ra)",
+      "Regional": "Sim",
+      "Perícias": "Nobreza",
+      "Poderes": "Aristocrata Dai'zenshi",
+      "Itens": "Traje da corte; Katana superior com uma melhoria (exceto material especial)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Aspirante a Herói (Deheon)",
+      "Regional": "Sim",
+      "Poderes": "Aspirante a Herói",
+      "Itens": "Essência de mana; Mochila de aventureiro",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Assistente Forense (Salistick)",
+      "Regional": "Sim",
+      "Perícias": "Investigação",
+      "Poderes": "Assistente Forense",
+      "Itens": "Lupa",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Armeiro Armado (Zakharov)",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Armeiro)",
+      "Poderes": "Armeiro Armado",
+      "Itens": "Arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Instrumentos de Ofício (armeiro)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Bandoleiro da Fortaleza (Khalifor)",
+      "Regional": "Sim",
+      "Perícias": "Furtividade, Intimidação",
+      "Poderes": "Bandoleiro da Fortaleza",
+      "Itens": "Adaga; Gazua; Manto camuflado",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Barão Arruinado (Trebuck)",
+      "Regional": "Sim",
+      "Perícias": "Nobreza",
+      "Poderes": "Barão Arruinado",
+      "Itens": "Anel com símbolo da família; Títulos de terras expirados; Traje da corte",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Catador da Cidade Velha (Nova Malpetrim)",
+      "Regional": "Sim",
+      "Perícias": "Fortitude",
+      "Poderes": "Catador da Cidade Velha",
+      "Itens": "Luneta; Luvas de pelica; Tranqueiras resgatadas do mar",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Cativo das Fadas (Pondsmânia)",
+      "Regional": "Sim",
+      "Poderes": "Cativo das Fadas",
+      "Itens": "Corda; 10x Ração de viagem; Essência de mana",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Competidor do Circuito (Trebuck)",
+      "Regional": "Sim",
+      "Poderes": "Competidor do Circuito",
+      "Itens": "Arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); T$ 100",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Cosmopolita (Valkaria)",
+      "Regional": "Sim",
+      "Poderes": "Cosmopolita",
+      "Itens": "Equipamento de viagem; Traje de viajante; Item artístico de origem cultural indefinida",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Cria da Favela (Valkaria)",
+      "Regional": "Sim",
+      "Poderes": "Cria da Favela",
+      "Itens": "Andrajos de aldeão; Corda; Bordão",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Criado pelas Voracis (Galrasia)",
+      "Regional": "Sim",
+      "Perícias": "Sobrevivência",
+      "Poderes": "Criado pelas Voracis",
+      "Itens": "Arma simples à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla); Armadura leve à escolha (Armadura Acolchoada, Armadura de couro, Couro batido, Gibão de peles, Couraça); Lança",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "De Outro Mundo (Éter Divino)",
+      "Regional": "Sim",
+      "Poderes": "De Outro Mundo",
+      "Itens": "Trajes exóticos; Item qualquer de até T$ 100 do seu mundo natal",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Descendente Colleniano (Ahlen)",
+      "Regional": "Sim",
+      "Perícias": "Percepção",
+      "Poderes": "Descendente Colleniano",
+      "Itens": "Arma simples à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla); Estojo de disfarces; 5x Ração de viagem",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Desertor da Supremacia (Supremacia)",
+      "Regional": "Sim",
+      "Perícias": "Guerra",
+      "Poderes": "Desertor da Supremacia",
+      "Itens": "Brunea; Escudo Pesado; Espada Bastarda; 10x Ração de viagem",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Duplo Feérico (Pondsmânia)",
+      "Regional": "Sim",
+      "Poderes": "Duplo Feérico",
+      "Itens": "Essência de mana; Marca no corpo ou característica física não possuída pela sua versão original",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Duyshid akk Infiltrado (Tyrondir)",
+      "Regional": "Sim",
+      "Poderes": "Duyshid akk Infiltrado",
+      "Itens": "Arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Peças sobressalentes",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Emissário Ubaneri (Ubani)",
+      "Regional": "Sim",
+      "Poderes": "Emissário Ubaneri",
+      "Itens": "Essência de mana; Mochila de aventureiro; Alikunhá (parceiro iniciante)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Escudeiro da Luz (Bielefeld)",
+      "Regional": "Sim",
+      "Perícias": "Nobreza",
+      "Poderes": "Escudeiro da Luz",
+      "Itens": "Cota de malha ou escudo pesado à escolha (Cota de Malha, Escudo Pesado); Enfeite de elmo com o símbolo da Ordem da Luz",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Escudeiro Solitário (Bielefeld)",
+      "Regional": "Sim",
+      "Perícias": "Enganação, Ladinagem",
+      "Poderes": "Escudeiro Solitário",
+      "Itens": "Cota de Malha; Escudo Pesado; Enfeite de elmo",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Estandarte Vivo (Ermos Púrpuras)",
+      "Regional": "Sim",
+      "Perícias": "Sobrevivência",
+      "Poderes": "Estandarte Vivo",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Gibão de peles; Fragmento do estandarte do seu povo",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Estudante da Academia (Academia Arcana)",
+      "Regional": "Sim",
+      "Perícias": "Misticismo",
+      "Poderes": "Estudante da Academia",
+      "Itens": "Coleção de livros; 2x Essência de mana",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Estudante do Colégio Real (Salistick)",
+      "Regional": "Sim",
+      "Perícias": "Cura",
+      "Poderes": "Estudante do Colégio Real",
+      "Itens": "3x Bálsamo restaurador; Maleta de medicamentos",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Explorador de Ruínas (Tyrondir)",
+      "Regional": "Sim",
+      "Poderes": "Explorador de Ruínas",
+      "Itens": "Mochila de aventureiro; Tocha; Vara de madeira (3m)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Filhote da Revoada (Lamnor)",
+      "Regional": "Sim",
+      "Perícias": "Acrobacia, Pilotagem",
+      "Poderes": "Filhote da Revoada",
+      "Itens": "Instrumentos de Ofício (artesão); T$ 100",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Futura Lenda (Nova Malpetrim)",
+      "Regional": "Sim",
+      "Poderes": "Futura Lenda",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Ginete de Tumarkhân (Khubar)",
+      "Regional": "Sim",
+      "Perícias": "Cavalgar",
+      "Poderes": "Ginete de Tumarkhân",
+      "Itens": "Bálsamo restaurador; Sela",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Grumete Pirata (Três Mares)",
+      "Regional": "Sim",
+      "Perícias": "Acrobacia, Atletismo, Reflexos",
+      "Poderes": "Grumete Pirata",
+      "Itens": "Adaga; Corda; Tatuagem de tripulação",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Guardião Glacial (Uivantes)",
+      "Regional": "Sim",
+      "Poderes": "Guardião Glacial",
+      "Itens": "Casaco longo; Cavalo glacial",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Iniciado dos Caça-Monstros (Sanguinárias)",
+      "Regional": "Sim",
+      "Poderes": "Iniciado dos Caça-Monstros",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Gibão de peles",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Insurgente Tapistano (Império de Tauron)",
+      "Regional": "Sim",
+      "Poderes": "Insurgente Tapistano",
+      "Itens": "Arma simples à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla); Amuleto da resistência",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Irmão sem Esporas (Namalkah)",
+      "Regional": "Sim",
+      "Poderes": "Irmão sem Esporas",
+      "Itens": "Bálsamo restaurador; Sela",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Legionário (Império de Tauron)",
+      "Regional": "Sim",
+      "Perícias": "Guerra",
+      "Poderes": "Legionário",
+      "Itens": "Brunea; Escudo Pesado; Gládio; 10x Ração de viagem",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Lenhador de Tollon (Tollon)",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Artesão)",
+      "Poderes": "Lenhador de Tollon",
+      "Itens": "Item superior de madeira Tollon (arco, bordão, clava, lança, pique, tacape, escudo leve ou item esotérico) à escolha (Arco Curto, Arco Longo, Bordão, Clava, Lança, Lança Montada, Pique, Tacape, Escudo Leve, Bolsa de pó, Cajado arcano, Cetro elemental, Cetro elemental de ácido, Cetro elemental de eletricidade, Cetro elemental de fogo, Cetro elemental de frio, Costela de lich, Dedo de ente, Luva de ferro, Medalhão de prata, Orbe cristalina, Tomo hermético, Varinha arcana)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Liricista de Lenórienn (Lamnor)",
+      "Regional": "Sim",
+      "Perícias": "Atuação",
+      "Poderes": "Liricista de Lenórienn",
+      "Itens": "Alaúde élfico; Réplica de peça artística élfica",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Membro do Principado (Sambúrdia)",
+      "Regional": "Sim",
+      "Perícias": "Diplomacia, Intuição",
+      "Poderes": "Membro do Principado",
+      "Itens": "Carroça; Mercadorias sortidas",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Nitamuraniano (Valkaria)",
+      "Regional": "Sim",
+      "Poderes": "Nitamuraniano",
+      "Itens": "Arco longo ou katana à escolha (Arco Longo, Katana); Camisa bufante ou traje de seda à escolha (Camisa bufante, Traje de seda)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Nobre Zakharoviano (Zakharov)",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Armeiro)",
+      "Poderes": "Nobre Zakharoviano",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Nômade Sar-Allan (Halak-Tûr)",
+      "Regional": "Sim",
+      "Poderes": "Nômade Sar-Allan",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Corcel do deserto ou dromedário à escolha (Corcel do deserto, Dromedário); Manto camuflado (deserto)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Pescador Parrudo (Khubar)",
+      "Regional": "Sim",
+      "Poderes": "Pescador Parrudo",
+      "Itens": "Vara de pesca; Peixes raros salgados para revenda",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Plebeu Arcano (Wynlla)",
+      "Regional": "Sim",
+      "Poderes": "Plebeu Arcano",
+      "Itens": "Bandoleira de poções; Gorro de ervas; Poção arcana de 1º círculo",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Prisioneiro das Catacumbas (Leverick)",
+      "Regional": "Sim",
+      "Perícias": "Percepção, Reflexos",
+      "Poderes": "Prisioneiro das Catacumbas",
+      "Itens": "Arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Procurado: Vivo ou Morto (Smokestone)",
+      "Regional": "Sim",
+      "Poderes": "Procurado: Vivo ou Morto",
+      "Itens": "Pistola; Balas (20)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Profeta do Akzath (Lamnor)",
+      "Regional": "Sim",
+      "Perícias": "Religião",
+      "Poderes": "Profeta do Akzath",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Bordão; Pergaminho com diagrama do Akzath",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Querido Filho (Aslothia)",
+      "Regional": "Sim",
+      "Poderes": "Querido Filho",
+      "Itens": "Essência de sombra; Manto camuflado (urbano)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Rebelde Agitador (Sckharshantallas)",
+      "Regional": "Sim",
+      "Perícias": "Iniciativa",
+      "Poderes": "Rebelde Agitador",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Panfleto revolucionário",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Receptador das Nuvens (Vectora)",
+      "Regional": "Sim",
+      "Poderes": "Receptador das Nuvens",
+      "Itens": "Mercadorias raras e variadas",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Recruta Arcano (Wynlla)",
+      "Regional": "Sim",
+      "Poderes": "Recruta Arcano",
+      "Itens": "2x Essência de mana; Varinha arcana",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Recruta da Fênix (Triunphus)",
+      "Regional": "Sim",
+      "Perícias": "Cavalgar",
+      "Poderes": "Recruta da Fênix",
+      "Itens": "Arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Brunea; Grifo iniciante",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Sábio Matemático (Halak-Tûr)",
+      "Regional": "Sim",
+      "Perícias": "Conhecimento",
+      "Poderes": "Sábio Matemático",
+      "Itens": "Coleção de livros; Luneta",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Selvagem Sanguinário (Sanguinárias)",
+      "Regional": "Sim",
+      "Perícias": "Sobrevivência",
+      "Poderes": "Selvagem Sanguinário",
+      "Itens": "Arma marcial à escolha (Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Gibão de peles",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Sucateiro de Batalhas (Conflagração do Aço)",
+      "Regional": "Sim",
+      "Perícias": "Guerra, Investigação",
+      "Poderes": "Sucateiro de Batalhas",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Bálsamo restaurador; Escudo leve ou pesado à escolha (Escudo Leve, Escudo Pesado); Essência de mana; 5x Ração de viagem",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Tamalu (Khubar)",
+      "Regional": "Sim",
+      "Perícias": "Diplomacia, Nobreza",
+      "Poderes": "Tamalu",
+      "Itens": "Traje da corte",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Tocado pela Dama Altiva (Moreania)",
+      "Regional": "Sim",
+      "Perícias": "Adestramento",
+      "Poderes": "Tocado pela Dama Altiva",
+      "Itens": "Bordão; 5x Ração de viagem",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Tocado pelo Indomável (Moreania)",
+      "Regional": "Sim",
+      "Perícias": "Atletismo",
+      "Poderes": "Tocado pelo Indomável",
+      "Itens": "Trapos surrados; Gibão de peles",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Tradicionalista Svalano (Svalas)",
+      "Regional": "Sim",
+      "Poderes": "Tradicionalista Svalano",
+      "Itens": "Arma simples ou marcial à escolha (Adaga, Espada Curta, Foice, Clava, Lança, Maça, Bordão, Pique, Tacape, Azagaia, Besta Leve, Funda, Arco Curto, Manopla, Machadinha, Cimitarra, Espada Longa, Florete, Machado de Batalha, Mangual, Martelo de Guerra, Picareta, Tridente, Alabarda, Alfange, Gadanho, Lança Montada, Machado de Guerra, Marreta, Montante, Arco Longo, Besta Pesada); Corda; Mochila de aventureiro; Vara de madeira (3 m)",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Trapaceiro Ahleniense (Ahlen)",
+      "Regional": "Sim",
+      "Perícias": "Enganação, Furtividade",
+      "Poderes": "Trapaceiro Ahleniense",
+      "Itens": "Essência de sombra; Gazua; Estojo de disfarces",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Turista da Academia (Academia Arcana)",
+      "Regional": "Sim",
+      "Poderes": "Turista da Academia",
+      "Itens": "3x Pergaminho de magia arcana de 1º círculo",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Um com os Kami (Tamu-ra)",
+      "Regional": "Sim",
+      "Perícias": "Misticismo",
+      "Poderes": "Um com os Kami",
+      "Itens": "Bálsamo restaurador; Essência de mana",
+      "Publicação": "Atlas de Arton"
+    },
+    {
+      "Origem": "Bacharel",
+      "Regional": "Sim",
+      "Perícias": "Conhecimento, Diplomacia, Nobreza",
+      "Poderes": "Bacharel",
+      "Itens": "Tabardo com o símbolo de Khalmyr; Coleção de livros a sua escolha",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Boticário",
+      "Regional": "Sim",
+      "Perícias": "Cura, Ofício (Qualquer)",
+      "Poderes": "Boticário",
+      "Itens": "Bálsamo restaurador; Instrumentos de Ofício (alquimista); Maleta de medicamentos",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Caçador de Ratos",
+      "Regional": "Sim",
+      "Perícias": "Furtividade, Investigação, Sobrevivência",
+      "Poderes": "Caçador de Ratos",
+      "Itens": "Clava; Um gato (parceiro perseguidor iniciante); T$ 50",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Cão de Briga",
+      "Regional": "Sim",
+      "Poderes": "Cão de Briga",
+      "Itens": "Manoplas ou uma arma marcial",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Carcereiro",
+      "Regional": "Sim",
+      "Poderes": "Carcereiro",
+      "Itens": "Algemas; Lampião; Uma arma de até T$ 500 a sua escolha",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Carpinteiro de Guilda",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Qualquer)",
+      "Poderes": "Carpinteiro de Guilda",
+      "Itens": "Instrumentos de Ofício (carpinteiro); Uma arma de corte a sua escolha",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Catador da Catástrofe",
+      "Regional": "Sim",
+      "Perícias": "Fortitude, Percepção",
+      "Poderes": "Catador da Catástrofe",
+      "Itens": "2x Equipamento de aventura de até T$ 150",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Chef Hynne",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Qualquer)",
+      "Poderes": "Chef Hynne",
+      "Itens": "Cutelo; Instrumentos de cozinheiro aprimorados",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Cirurgião-Barbeiro",
+      "Regional": "Sim",
+      "Perícias": "Cura, Ofício (Qualquer)",
+      "Poderes": "Cirurgião-Barbeiro",
+      "Itens": "Dente falso; Instrumentos de barbeiro; Maleta de medicamentos",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Citadino Abastado",
+      "Regional": "Sim",
+      "Perícias": "Nobreza, Ofício (Qualquer)",
+      "Poderes": "Citadino Abastado",
+      "Itens": "Arma, armadura, ferramenta ou vestuário de até T$ 500",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Cocheiro",
+      "Regional": "Sim",
+      "Perícias": "Adestramento, Pilotagem",
+      "Poderes": "Cocheiro",
+      "Itens": "Cavalo ou trobo; Carroça",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Construtor",
+      "Regional": "Sim",
+      "Perícias": "Fortitude, Ofício (Qualquer)",
+      "Poderes": "Construtor",
+      "Itens": "Instrumentos de pedreiro ou ferramenta pesada",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Contrabandista",
+      "Regional": "Sim",
+      "Perícias": "Enganação, Ladinagem",
+      "Poderes": "Contrabandista",
+      "Itens": "Uma arma de fogo, ou 10 doses de venenos",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Coureiro",
+      "Regional": "Sim",
+      "Perícias": "Fortitude, Ofício (Qualquer)",
+      "Poderes": "Coureiro",
+      "Itens": "Faca de corte; Instrumentos de coureiro; T$ 100 em itens alquímicos",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Escriba",
+      "Regional": "Sim",
+      "Perícias": "Conhecimento, Ofício (Qualquer)",
+      "Poderes": "Escriba",
+      "Itens": "Instrumentos de escriba; Organizador de pergaminhos; Uma coleção de livros a sua escolha",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Espião",
+      "Regional": "Sim",
+      "Perícias": "Enganação, Ladinagem",
+      "Poderes": "Espião",
+      "Itens": "Estojo de disfarces; Gazua; Luneta; Três doses de cosmético",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Ferreiro Militar",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Armeiro)",
+      "Poderes": "Ferreiro Militar",
+      "Itens": "Instrumentos de armeiro; Martelo leve",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Freira",
+      "Regional": "Sim",
+      "Perícias": "Cura",
+      "Poderes": "Freira",
+      "Itens": "Maleta de medicamentos; Manto eclesiástico; Símbolo sagrado",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Goradista",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Culinária)",
+      "Poderes": "Goradista",
+      "Itens": "Instrumentos de cozinheiro; T$ 36 em ingredientes para produzir gorad quente",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Insciente",
+      "Regional": "Sim",
+      "Perícias": "Sobrevivência",
+      "Poderes": "Insciente",
+      "Itens": "Uma arma simples ou ferramenta a sua escolha",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Interrogador",
+      "Regional": "Sim",
+      "Perícias": "Intimidação, Investigação",
+      "Poderes": "Interrogador",
+      "Itens": "Itens que pertenciam a antigos interrogados",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Ladrão de Túmulos",
+      "Regional": "Sim",
+      "Perícias": "Ladinagem, Sobrevivência",
+      "Poderes": "Ladrão de Túmulos",
+      "Itens": "Pá; Pé de cabra",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Menestrel",
+      "Regional": "Sim",
+      "Perícias": "Atuação",
+      "Poderes": "Menestrel",
+      "Itens": "Um instrumento musical a sua escolha",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Mensageiro",
+      "Regional": "Sim",
+      "Poderes": "Mensageiro",
+      "Itens": "Cavalo com sela; Mochila de aventureiro; Traje de viajante",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Náufrago",
+      "Regional": "Sim",
+      "Poderes": "Náufrago",
+      "Itens": "Arco Curto; Flechas (20); Uma bola (ou outro objeto simples) com uma cara pintada e nome de gente",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Padeiro",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Culinária)",
+      "Poderes": "Padeiro",
+      "Itens": "Instrumentos de Ofício (cozinheiro); Rolo de massa",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Pedinte",
+      "Regional": "Sim",
+      "Poderes": "Pedinte",
+      "Itens": "Andrajos; Esmolas que guardou",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Pescador",
+      "Regional": "Sim",
+      "Perícias": "Ofício (Pescador), Sobrevivência",
+      "Poderes": "Pescador",
+      "Itens": "Bolsa cheia de minhocas; Instrumentos de pescador",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Servo",
+      "Regional": "Sim",
+      "Perícias": "Diplomacia, Ofício (Qualquer)",
+      "Poderes": "Servo",
+      "Itens": "Balde e vassoura; Tabardo de seu patrono",
+      "Publicação": "Heróis de Arton"
+    },
+    {
+      "Origem": "Suporte de Tropas",
+      "Regional": "Sim",
+      "Poderes": "Suporte de Tropas",
+      "Itens": "Equipamento de viagem; Instrumentos de ofício; Maleta de medicamentos",
+      "Publicação": "Heróis de Arton"
+    }
+  ],
+  "Divindades": [
+    {
+      "Divindade": "Aharadak",
+      "Categoria": "Maior",
+      "Arma preferida": "Corrente de Espinhos",
+      "Poderes concedidos": "Afinidade com a Tormenta, Êxtase da Loucura, Percepção Temporal, Rejeição Divina, Corromper Equipamento, Espalhar a Corrupção, Júbilo na Dor, Mediador da Tempestade",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Oceano",
+      "Categoria": "Maior",
+      "Arma preferida": "Tridente",
+      "Poderes concedidos": "Anfíbio, Arsenal das profundezas, Mestre dos Mares, Sopro do Mar, Barreira de Coral, Égide dos Mares, Golpe Tempestuoso, Mar Revolto, Navegador Sagrado",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Tenebra",
+      "Categoria": "Maior",
+      "Arma preferida": "Adaga",
+      "Poderes concedidos": "Carícia Sombria, Manto da Penumbra, Visão nas Trevas, Zumbificar, Adaga Noturna, Armadura de Ossos, Passo Sombrio, Toque de Não Vida",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Valkaria",
+      "Categoria": "Maior",
+      "Arma preferida": "Mangual",
+      "Poderes concedidos": "Almejar o Impossível, Armas da Ambição, Coragem Total, Liberdade Divina, Alma de Mudança, Andarilho Carregado, Aventureiro Inquieto, Convicção Ambiciosa",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Wynna",
+      "Categoria": "Maior",
+      "Arma preferida": "Adaga",
+      "Poderes concedidos": "Bênção do Mana, Centelha Mágica, Escudo Mágico, Teurgista Místico, Belo Presente, Familiar Elemental, Poder do Vínculo, Sorvo de Mana",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Lena",
+      "Categoria": "Maior",
+      "Arma preferida": "Não há",
+      "Poderes concedidos": "Ataque Piedoso, Aura Restauradora, Cura Gentil, Curandeira Perfeita, Companheiro Celeste, Curar o Espírito, Magia Piedosa, Transbordar Cura",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Sszzaas",
+      "Categoria": "Maior",
+      "Arma preferida": "Adaga",
+      "Poderes concedidos": "Astúcia da Serpente, Familiar Ofídico, Presas venenosas, Sangue Ofídico, Dom dos Segredos, Magia Venenosa, Manto Ardiloso, Mordida de Víbora",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Thyatis",
+      "Categoria": "Maior",
+      "Arma preferida": "Espada Longa",
+      "Poderes concedidos": "Ataque Piedoso, Dom da Imortalidade, Dom da Profecia, Dom da Ressurreição, Abraço da Fênix, Imolação Sagrada, Magia Piedosa, Redirecionar Destino",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Arsenal",
+      "Categoria": "Maior",
+      "Arma preferida": "Martelo de Guerra",
+      "Poderes concedidos": "Conjurar Arma, Coragem Total, Fé Guerreira, Sangue de Ferro, Armas da Destruição, Expurgar a Derrota, Ferramentas da Guerra, Vitória a Qualquer Custo",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Tanna-Toh",
+      "Categoria": "Maior",
+      "Arma preferida": "Bordão",
+      "Poderes concedidos": "Conhecimento Enciclopédico, Mente Analítica, Pesquisa Abençoada, Voz da Civilização, Biblioteca Divina, Espírito do Conhecimento, Golpe Semântico, Palavra de Poder, Perceber Farsas",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Allihanna",
+      "Categoria": "Maior",
+      "Arma preferida": "Bordão",
+      "Poderes concedidos": "Compreender os Ermos, Dedo Verde, Descanso Natural, Voz da Natureza, Companheiro Silvestre, Espírito Animal, Estouro da Trobada, O Sol que nos Aquece, Trilha Desimpedida",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Marah",
+      "Categoria": "Maior",
+      "Arma preferida": "Não há",
+      "Poderes concedidos": "Aura de Paz, Dom da Esperança, Palavras de Bondade, Talento Artístico, Cancioneiro da Esperança, Companheiro Celeste, Discurso Conciliador, Remorso do Belicista",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Kallyadranoch",
+      "Categoria": "Maior",
+      "Arma preferida": "Lança",
+      "Poderes concedidos": "Aura de Medo, Escamas Dracônicas, Presas Primordiais, Servos do Dragão, Alimentar-se do Pavor, Baforada Dracônica, Poder Sem Limites, Temor Arcano, Terror Profundo",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Khalmyr",
+      "Categoria": "Maior",
+      "Arma preferida": "Espada Longa",
+      "Poderes concedidos": "Coragem Total, Dom da Verdade, Espada Justiceira, Reparar Injustiça, Dom da Vontade, Jurista Divino, Pilar de Heredrimm, Quebrar Encanto",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Thwor",
+      "Categoria": "Maior",
+      "Arma preferida": "Machado de Guerra",
+      "Poderes concedidos": "Almejar o Impossível, Fúria Divina, Olhar Amedrontador, Tropas Duyshidakk, Alma de Mudança, O Futuro que Vier Disso, Terror Profundo, Ushultt",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Hyninn",
+      "Categoria": "Maior",
+      "Arma preferida": "Adaga",
+      "Poderes concedidos": "Apostar com o Trapaceiro, Farsa do Fingidor, Forma de Macaco, Golpista Divino, A Ferramenta Certa, Armadilha Divina, Dom da Furtividade, O Dobro ou Nada",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Azgher",
+      "Categoria": "Maior",
+      "Arma preferida": "Cimitarra",
+      "Poderes concedidos": "Espada Solar, Fulgor Solar, Habitante do Deserto, Inimigo de Tenebra, Imolação Sagrada, O Sol que nos Aquece, Proeminência Solar, Resplendor Divino",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Lin-Wu",
+      "Categoria": "Maior",
+      "Arma preferida": "Katana",
+      "Poderes concedidos": "Coragem Total, Kiai Divino, Mente Vazia, Tradição de Lin-Wu, Cerimonialista Divino, Exaltar Honra, Jurista Divino, Mestre de Si, Saque Celestial",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Megalokk",
+      "Categoria": "Maior",
+      "Arma preferida": "Maça",
+      "Poderes concedidos": "Olhar Amedrontador, Presas Primordiais, Urro Divino, Voz dos Monstros, Alimentar-se do Pavor, Armas da Selvageria, Chamado Monstruoso, Terror Profundo",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "Nimb",
+      "Categoria": "Maior",
+      "Arma preferida": "Todas",
+      "Poderes concedidos": "Êxtase da Loucura, Poder Oculto, Sorte dos loucos, Transmissão da Loucura, Magia Caótica, Nimb, O Dobro ou Nada, Só os Loucos Sabem",
+      "Publicação": "Tormenta20 (Jogo do Ano)"
+    },
+    {
+      "Divindade": "A Espada-Deus",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Espadachim Divino",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Akok",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Espírito da Alcateia",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Altair",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Liberdade das Montanhas",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Anilatir",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Inspiração Concedida",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Apis",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Chamado da Colmeia",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Artaphan",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Poder da Amizade",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Ayllana",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Canção dos Mares",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Beluhga",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Bênção do Frio",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Benthos",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Investida Tempestade",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Betsumial",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Olhos do Vigia",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Blinar",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Máscara Mística",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Caerdellach",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Pureza Corporal",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Canastra",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Dom de Armadilheiro",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Canora",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Canção Divina",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Cette",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Disparo Sublime",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Champarr",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Jogada Decisiva",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Dahriol",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Selo Impedidor",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Drumak",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Um Contra Um",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Dunsark",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Armas e Espólios",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Elrophin",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Vanglória",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Escamandra",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Olhar Atordoado",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Esmeralda",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Toque Esmeralda",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Garanaam",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Na Ponta da Língua",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Garth",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Pólvora Sagrada",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Goharom",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Amor ao Machado",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Granto",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Âmago de Escultor",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Gratissa",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Igual ao Lar",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Gwendolynn",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Liberdade Irrestrita",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Hippion",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Ginete Altivo",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Hurlaagh",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Selvageria Marcial",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Hydora",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Alcançar os Céus",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Inghlblhpholstgt",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Salto Anurídeo",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Irione",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Fisgar Corações",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Jandra",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Etiqueta a Toda Hora",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Klangor",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Manutenção Sagrada",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Kurur Lianth",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Alma em Erupção",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Laan",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Pé na Estrada",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Lamashtu",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Furacão de Lâminas",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Lupan",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Passo do Caçador",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Luvithy",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Toque Pestilento",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Marina",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Mar Aberto",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Mauziell",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Guardei para Você",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Mzzileyn",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Sombras Venenosas",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Nerelim",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Água da Vida",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Neruíte",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Sono Reparador",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "O Deus Cristal de Urielka",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Conjurar Cristal",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "O Deus das Cidades",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Manha da Cidade",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "O Deus do Medo",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Domínio do Medo",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Piscigeros",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Bolha Hídrica",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Rhond",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Artista das Armas",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Sartan",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Inimigo dos Deuses",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Sckhar",
+      "Categoria": "Menor",
+      "Status Divino": 5,
+      "Poderes concedidos": "Ego",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Sunnary",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Alimento da Alma",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Tamagrah",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Casco de Tartaruga",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Teldiskan",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Despertar do Gigante",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Tessalus",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Arsenal do Oceano",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Tibar",
+      "Categoria": "Menor",
+      "Status Divino": 5,
+      "Poderes concedidos": "Incentivador da Economia",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Toris",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Véu de Toris",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Tukala",
+      "Categoria": "Menor",
+      "Status Divino": 1,
+      "Poderes concedidos": "Revoada de Texugos",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Ur",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Trilhas das Árvores Antigas",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Yasshara",
+      "Categoria": "Menor",
+      "Status Divino": 3,
+      "Poderes concedidos": "Oprimir Escolhas",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Zadbblein",
+      "Categoria": "Menor",
+      "Status Divino": 4,
+      "Poderes concedidos": "Natureza Gloriosa",
+      "Publicação": "Guia de Deuses Menores"
+    },
+    {
+      "Divindade": "Zakharov",
+      "Categoria": "Menor",
+      "Status Divino": 2,
+      "Poderes concedidos": "Irmão da Coragem",
+      "Publicação": "Guia de Deuses Menores"
+    }
+  ]
+}
