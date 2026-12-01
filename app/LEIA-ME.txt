@@ -1,3 +1,14 @@
+gargoyleVTT 0.3.35
+
+MESA ONLINE
+- Nada fica acessível pela internet até o mestre clicar em "Criar mesa online".
+- O link aparece na aba Mesa online. Cada jogador abre o link, digita o nome
+  e espera o mestre aprovar. O mestre pode remover, bloquear e gerar novo convite.
+- "Encerrar mesa" desliga o link na hora. Fechar o programa também.
+- Jogo na mesma rede de casa: use o mesmo link da internet.
+
+=====================================================================
+
 gargoyleVTT — alpha release 0.3.12
 Combate em turnos, iniciativa, deslocamento, PV/PM e dados 3D
 

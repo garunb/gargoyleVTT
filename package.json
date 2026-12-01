@@ -1,7 +1,7 @@
 {
   "name": "gargoyle-vtt",
   "productName": "gargoyleVTT",
-  "version": "0.3.34",
+  "version": "0.3.35",
   "description": "Mesa virtual 3D para Tormenta20",
   "author": "garu",
   "license": "UNLICENSED",
@@ -12,11 +12,11 @@
     "dist": "electron-builder --publish never"
   },
   "dependencies": {
-    "electron-updater": "^6.3.9"
+    "electron-updater": "6.8.12"
   },
   "devDependencies": {
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8"
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
   },
   "build": {
     "appId": "br.garu.gargoylevtt",
@@ -35,7 +35,8 @@
       "!app/*.bat",
       "!app/*.ps1",
       "!app/*.sh",
-      "!app/.garu-public-url"
+      "!app/.garu-public-url",
+      "!app/cloudflared*"
     ],
     "extraResources": [
       {
@@ -64,5 +65,8 @@
       "icon": "build/icon.png",
       "artifactName": "gargoyleVTT-${version}.${ext}"
     }
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

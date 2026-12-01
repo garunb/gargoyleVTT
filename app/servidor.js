@@ -1,8 +1,23 @@
 'use strict';
-/* gargoyleVTT alpha 0.3.6 — HTTP + WebSocket sem npm, apenas Node.js 18+. */
-const http=require('http'),fs=require('fs'),path=require('path'),os=require('os'),crypto=require('crypto');
-const PORT=Number(process.env.PORT||3000),ROOT=__dirname;
+// Servidor do gargoyleVTT: HTTP + WebSocket sem dependências externas (Node.js 18+).
+// Duas portas, ambas só em 127.0.0.1:
+//   porta do mestre    (GARU_ADMIN_PORT)  usada apenas pela janela do programa;
+//   porta dos jogadores (GARU_PUBLIC_PORT) alcançada só pelo túnel da Cloudflare.
+const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const {spawn}=require('child_process');
+const {Worker}=require('worker_threads');
+const ADMIN_PORT=Number(process.env.GARU_ADMIN_PORT||process.env.PORT||3000);
+const PUBLIC_PORT=Number(process.env.GARU_PUBLIC_PORT||ADMIN_PORT+1);
+const ROOT=__dirname;
+const ADMIN_HOSTS=new Set(['127.0.0.1:'+ADMIN_PORT,'localhost:'+ADMIN_PORT]);
+const ADMIN_ORIGINS=new Set(['http://127.0.0.1:'+ADMIN_PORT,'http://localhost:'+ADMIN_PORT]);
+const LIMITS=Object.freeze({
+  adminFrame:25e6,publicFrame:1024*1024,publicConnections:100,connectionsPerIp:8,idleUnjoinedMs:Number(process.env.GARU_TEST_IDLE_MS)||60000,maxQueuedBytes:16*1024*1024,
+  guests:12,pending:10,joinAttemptsPerMinute:12,messagesPerSecond:30,messageBurst:90,
+  pdfIntervalMs:5000,pingMs:30000,deadMs:90000
+});
 const rooms=new Map(),clients=new Set();
+let shuttingDown=false;
 const rules=require('./ficha-regras.js');
 const diceStyle=require('./dados-estilo.js');
 const catalogRules=require('./catalogo-regras.js');
@@ -12,25 +27,155 @@ const pdfImporter=require('./importar-ficha-pdf.js');
 const catalogData=require('./catalogo-t20-garu.json');
 const catalogIndex=new Map(catalogData.map(x=>[catalogRules.id(x),x]));
 const rid=(n=12)=>crypto.randomBytes(n).toString('hex');
-const bad=(msg)=>{throw Error(msg)};
-function addresses(){return [...new Set(Object.values(os.networkInterfaces()).flat().filter(i=>i&&i.family==='IPv4'&&!i.internal).map(i=>i.address))];}
-function handleHTTP(req,res){let pathname;try{pathname=new URL(req.url,'http://localhost').pathname;}catch(_){res.writeHead(400);return res.end();}
-  if(pathname==='/api/sheet/parse'){
-    if(req.method!=='POST'){res.writeHead(405);return res.end('Use POST');}
-    if(!/^application\/pdf(?:;|$)/i.test(req.headers['content-type']||'')){res.writeHead(415,{'Content-Type':'application/json'});return res.end(JSON.stringify({error:'Envie um arquivo PDF.'}));}
-    if(Number(req.headers['content-length']||0)>10*1024*1024){res.writeHead(413);return res.end('Arquivo maior que 10 MB.');}
-    let count=0,parts=[],done=false;
-    req.on('data',chunk=>{if(done)return;count+=chunk.length;if(count>10*1024*1024){done=true;parts=[];res.writeHead(413,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'O PDF deve ter até 10 MB.'}));return;}parts.push(chunk);});
-    req.on('end',()=>{if(done)return;try{const doc=pdfImporter.parsePdfSheet(Buffer.concat(parts),decodeURIComponent(String(req.headers['x-sheet-filename']||'ficha.pdf')).slice(0,170));res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify({sheet:doc,fieldsImported:true}));}
-      catch(err){res.writeHead(422,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify({error:err.message||'Falha ao importar ficha.'}));}});return;
-  }
-  if(pathname==='/api/network'){let publicUrl=null;try{const u=fs.readFileSync(path.join(ROOT,'.garu-public-url'),'utf8').trim();if(/^https:\/\/[a-z0-9.-]+$/i.test(u))publicUrl=u;}catch(_){}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify({addresses:addresses(),port:PORT,publicUrl}));}
-  const allowed={'/':'index.html','/index.html':'index.html','/rede.js':'rede.js','/dados-estilo.js':'dados-estilo.js','/relevo-engine.js':'relevo-engine.js','/relevo-three.js':'relevo-three.js','/combate-regras.js':'combate-regras.js','/catalogo.js':'catalogo.js','/catalogo-t20-garu.json':'catalogo-t20-garu.json','/fichas.js':'fichas.js','/ficha-regras.js':'ficha-regras.js','/ficha-de-ghart.pdf':'ficha-de-ghart.pdf'};
-  const file=allowed[pathname];if(!file){res.writeHead(404);return res.end('Not found');}
-  fs.readFile(path.join(ROOT,file),(err,data)=>{if(err){res.writeHead(500);return res.end('File unavailable');}res.writeHead(200,{'Content-Type':file.endsWith('.pdf')?'application/pdf':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.json')?'application/json; charset=utf-8':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(data);});
+class UserError extends Error{}
+const bad=(msg)=>{throw new UserError(msg)};
+const hash=s=>crypto.createHash('sha256').update(String(s)).digest('hex');
+function safeEqual(a,b){
+  if(typeof a!=='string'||typeof b!=='string')return false;
+  const x=Buffer.from(hash(a)),y=Buffer.from(hash(b));
+  return crypto.timingSafeEqual(x,y);
 }
-const server=http.createServer(handleHTTP);
-function send(c,obj){if(!c||c.socket.destroyed)return;const payload=Buffer.from(JSON.stringify(obj));if(payload.length>30e6)return;
+function activeRoom(){for(const room of rooms.values())return room;return null;}
+function findRoom(code){
+  const id=String(code||'');if(!id||id.length>64)return null;
+  for(const room of rooms.values())if(safeEqual(id,room.id)||safeEqual(id,room.invite))return room;
+  return null;
+}
+function memberBySecret(room,secret){
+  if(!room||typeof secret!=='string'||secret.length>100)return null;
+  const h=hash(secret);
+  for(const m of room.members.values())if(m.secretHash===h)return m;
+  return null;
+}
+function cleanName(raw,fallback){
+  let name=String(raw||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+  return name||fallback;
+}
+
+// ---------- Túnel da Cloudflare (Quick Tunnel) ----------
+const tunnel={proc:null,url:null,state:'desligado',tries:0};
+function cloudflaredBin(){
+  const fromEnv=process.env.GARU_CLOUDFLARED;
+  if(fromEnv&&fs.existsSync(fromEnv))return fromEnv;
+  const local=path.join(ROOT,process.platform==='win32'?'cloudflared.exe':'cloudflared');
+  return fs.existsSync(local)?local:null;
+}
+function tunnelInfo(room=activeRoom()){
+  return {state:tunnel.state,link:tunnel.url&&room?tunnel.url+'/?room='+room.invite:null};
+}
+function tunnelNotify(changed=false){const room=activeRoom();if(room?.host?.client)event(room.host.client,'room:tunnel',{...tunnelInfo(room),changed});}
+function startTunnel(){
+  if(tunnel.proc)return;
+  const bin=cloudflaredBin();
+  if(!bin){tunnel.state='indisponivel';tunnelNotify();return;}
+  tunnel.state='conectando';tunnel.url=null;tunnelNotify();
+  const proc=spawn(bin,['tunnel','--url','http://127.0.0.1:'+PUBLIC_PORT,'--no-autoupdate'],{windowsHide:true,stdio:['ignore','pipe','pipe']});
+  tunnel.proc=proc;
+  const onData=chunk=>{
+    if(tunnel.proc!==proc||tunnel.url)return;
+    const m=String(chunk).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com(?![\w/.-])/);
+    if(m){const changed=tunnel.lastUrl&&tunnel.lastUrl!==m[0];tunnel.url=m[0];tunnel.lastUrl=m[0];tunnel.state='ligado';tunnelNotify(changed);}
+  };
+  proc.stdout.on('data',onData);proc.stderr.on('data',onData);
+  proc.on('error',()=>{});
+  proc.on('exit',()=>{
+    if(tunnel.proc!==proc)return;
+    tunnel.proc=null;tunnel.url=null;closePublicClients();
+    if(activeRoom()&&tunnel.tries<3){
+      tunnel.tries++;tunnel.state='conectando';tunnelNotify();
+      setTimeout(()=>{if(activeRoom()&&!tunnel.proc)startTunnel();},2000*tunnel.tries);
+    }else{tunnel.state=activeRoom()?'falhou':'desligado';tunnelNotify();}
+  });
+}
+function stopTunnel(){
+  const p=tunnel.proc;tunnel.proc=null;tunnel.url=null;tunnel.lastUrl=null;tunnel.state='desligado';tunnel.tries=0;
+  if(p){try{p.kill();}catch(_){}}
+}
+function publicHost(){try{return tunnel.url?new URL(tunnel.url).host:null;}catch(_){return null;}}
+function closePublicClients(){for(const c of clients)if(!c.admin){try{c.socket.destroy();}catch(_){}}}
+
+// ---------- HTTP ----------
+const STATIC={'/':'index.html','/index.html':'index.html','/rede.js':'rede.js','/dados-estilo.js':'dados-estilo.js','/relevo-engine.js':'relevo-engine.js','/relevo-three.js':'relevo-three.js','/combate-regras.js':'combate-regras.js','/catalogo.js':'catalogo.js','/catalogo-t20-garu.json':'catalogo-t20-garu.json','/fichas.js':'fichas.js','/ficha-regras.js':'ficha-regras.js','/ficha-de-ghart.pdf':'ficha-de-ghart.pdf','/vendor/three.min.js':'vendor/three.min.js'};
+const ADMIN_STATIC={'/inicio.html':'inicio.html','/icone.png':'icone.png'};
+const LAUNCHER_POLICY=["default-src 'none'","style-src 'unsafe-inline' https://fonts.googleapis.com","font-src https://fonts.gstatic.com","img-src 'self'","base-uri 'none'","form-action 'none'","frame-ancestors 'none'"].join('; ');
+const BASE_HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Cross-Origin-Resource-Policy':'same-origin'};
+function inlineScriptHashes(html){
+  const out=[];const re=/<script>([\s\S]*?)<\/script>/g;let m;
+  while((m=re.exec(html)))out.push("'sha256-"+crypto.createHash('sha256').update(m[1],'utf8').digest('base64')+"'");
+  return out.join(' ');
+}
+function contentPolicy(html,wsOrigins){
+  return ["default-src 'none'","script-src 'self' "+inlineScriptHashes(html),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob:","media-src 'self' data: blob:","connect-src 'self' data: blob: "+wsOrigins.join(' '),
+    "worker-src 'self' blob:","frame-src 'self'","object-src 'none'","base-uri 'none'","form-action 'none'","frame-ancestors 'none'"].join('; ');
+}
+function reply(res,status,body,type='text/plain; charset=utf-8',extra={}){
+  res.writeHead(status,{...BASE_HEADERS,'Content-Type':type,...extra});res.end(body);
+}
+const pdfLast=new Map();
+let pdfBusy=false;
+function parsePdfInWorker(bytes,name){
+  return new Promise((resolve,reject)=>{
+    if(pdfBusy){const e=new Error('Outra ficha está sendo lida. Tente de novo.');e.busy=true;return reject(e);}
+    pdfBusy=true;
+    const worker=new Worker(path.join(ROOT,'importar-ficha-pdf-worker.js'),{workerData:{bytes,name},resourceLimits:{maxOldGenerationSizeMb:192,maxYoungGenerationSizeMb:32}});
+    let done=false;
+    const finish=(fn,arg)=>{if(done)return;done=true;pdfBusy=false;clearTimeout(timer);worker.terminate().catch(()=>{});fn(arg);};
+    const timer=setTimeout(()=>finish(reject,new Error('O PDF demorou demais para ser lido.')),8000);
+    worker.on('message',m=>m.ok?finish(resolve,m.sheet):finish(reject,new Error(m.error)));
+    worker.on('error',()=>finish(reject,new Error('Não foi possível ler este PDF.')));
+    worker.on('exit',()=>finish(reject,new Error('Não foi possível ler este PDF.')));
+  });
+}
+function handleHTTP(req,res,admin){
+  const host=String(req.headers.host||'');
+  if(admin?!ADMIN_HOSTS.has(host):host!==publicHost())return reply(res,421,'Endereço não autorizado.');
+  let pathname;try{pathname=new URL(req.url,'http://localhost').pathname;}catch(_){return reply(res,400,'');}
+  if(pathname==='/api/sheet/parse'){
+    if(req.method!=='POST')return reply(res,405,'Use POST');
+    let member=null;
+    if(!admin){
+      member=memberBySecret(activeRoom(),String(req.headers['x-garu-member']||''));
+      if(!member)return reply(res,403,JSON.stringify({error:'Entre na mesa antes de enviar uma ficha.'}),'application/json');
+      const last=pdfLast.get(member.id)||0;
+      if(Date.now()-last<LIMITS.pdfIntervalMs)return reply(res,429,JSON.stringify({error:'Aguarde alguns segundos.'}),'application/json');
+      pdfLast.set(member.id,Date.now());
+    }else if(req.headers.origin&&!ADMIN_ORIGINS.has(req.headers.origin))return reply(res,403,'');
+    if(!/^application\/pdf(?:;|$)/i.test(req.headers['content-type']||''))return reply(res,415,JSON.stringify({error:'Envie um arquivo PDF.'}),'application/json');
+    if(Number(req.headers['content-length']||0)>10*1024*1024)return reply(res,413,JSON.stringify({error:'O PDF deve ter até 10 MB.'}),'application/json');
+    let count=0,parts=[],done=false;
+    req.on('data',chunk=>{if(done)return;count+=chunk.length;if(count>10*1024*1024){done=true;parts=[];reply(res,413,JSON.stringify({error:'O PDF deve ter até 10 MB.'}),'application/json');req.destroy();return;}parts.push(chunk);});
+    req.on('end',()=>{if(done)return;try{
+        let name='ficha.pdf';try{name=decodeURIComponent(String(req.headers['x-sheet-filename']||'ficha.pdf'));}catch(_){}
+        parsePdfInWorker(Buffer.concat(parts),name.replace(/[\u0000-\u001f]/g,'').slice(0,170)).then(
+          doc=>reply(res,200,JSON.stringify({sheet:doc,fieldsImported:true}),'application/json; charset=utf-8'),
+          err=>reply(res,err.busy?429:422,JSON.stringify({error:err.message}),'application/json; charset=utf-8'));}
+      catch(err){reply(res,422,JSON.stringify({error:'Falha ao importar ficha.'}),'application/json; charset=utf-8');}});
+    return;
+  }
+  if(pathname==='/api/network'){
+    if(!admin)return reply(res,404,'Not found');
+    const room=activeRoom();
+    return reply(res,200,JSON.stringify({roomActive:!!room,players:room?[...room.members.values()].filter(m=>m.role!=='host'&&m.client).length:0,tunnel:tunnelInfo(room)}),'application/json');
+  }
+  if(req.method!=='GET'&&req.method!=='HEAD')return reply(res,405,'');
+  const file=STATIC[pathname]||(admin&&ADMIN_STATIC[pathname]);if(!file)return reply(res,404,'Not found');
+  fs.readFile(path.join(ROOT,file),(err,data)=>{
+    if(err)return reply(res,500,'File unavailable');
+    const type=file.endsWith('.png')?'image/png':file.endsWith('.pdf')?'application/pdf':file.endsWith('.js')?'application/javascript; charset=utf-8':file.endsWith('.json')?'application/json; charset=utf-8':'text/html; charset=utf-8';
+    const extra={};
+    if(file==='index.html'){
+      const ws=admin?['ws://127.0.0.1:'+ADMIN_PORT,'ws://localhost:'+ADMIN_PORT]:['wss://'+publicHost()];
+      extra['Content-Security-Policy']=contentPolicy(data.toString('utf8'),ws);
+    }else if(file==='inicio.html')extra['Content-Security-Policy']=LAUNCHER_POLICY;
+    reply(res,200,req.method==='HEAD'?undefined:data,type,extra);
+  });
+}
+const adminServer=http.createServer((req,res)=>handleHTTP(req,res,true));
+const publicServer=http.createServer((req,res)=>handleHTTP(req,res,false));
+publicServer.headersTimeout=10000;publicServer.requestTimeout=30000;
+function send(c,obj){if(!c||c.socket.destroyed)return;if(!c.admin&&c.socket.writableLength>LIMITS.maxQueuedBytes){c.socket.destroy();return;}const payload=Buffer.from(JSON.stringify(obj));if(payload.length>30e6)return;
  const h=payload.length<126?Buffer.from([129,payload.length]):payload.length<65536?Buffer.from([129,126,payload.length>>8,payload.length&255]):Buffer.alloc(10);
  if(payload.length>=65536){h[0]=129;h[1]=127;h.writeBigUInt64BE(BigInt(payload.length),2);}c.socket.write(Buffer.concat([h,payload]));}
 function event(c,name,data){send(c,{event:name,data});}
@@ -82,7 +227,7 @@ function patchesFor(room,sheet){return room.state.tokens.filter(t=>t.sheetId===s
 
 function asset(room,dataURL){if(!dataURL)return null;if(typeof dataURL!=='string'||!/^data:image\/(png|jpeg|webp|gif);base64,/i.test(dataURL)||dataURL.length>15e6)bad('Imagem inválida ou maior que 11 MB.');let id=crypto.createHash('sha256').update(dataURL).digest('hex');room.assets.set(id,dataURL);return id;}
 function sanitizeToken(room,input){if(!input||typeof input!=='object')bad('Miniatura inválida.');const t={...input};t.imageId=asset(room,t.image?.dataURL)||t.imageId||null;delete t.image;if(!t.id||!t.imageId||typeof t.id!=='string')bad('Miniatura sem imagem.');return t;}
-function makeRoom(session,name,hostName,c){if(!session||!session.board||!Array.isArray(session.tokens))bad('Sessão inválida.');const room={id:rid(5),hostKey:rid(24),name:String(name||'Sessão').slice(0,70),members:new Map(),assets:new Map(),locks:new Map(),chat:[],combatUndo:[],combatRedo:[],host:null,state:null};
+function makeRoom(session,name,hostName,c){if(!session||!session.board||!Array.isArray(session.tokens))bad('Sessão inválida.');const room={id:rid(8),hostKey:rid(24),invite:rid(16),pending:new Map(),bans:new Set(),name:String(name||'Sessão').slice(0,70),members:new Map(),assets:new Map(),locks:new Map(),chat:[],combatUndo:[],combatRedo:[],host:null,state:null};
  const board=session.board,initial={width:board.width,height:board.height,gridColor:board.gridColor||'#ff055a',gridOpacity:board.gridOpacity,weatherType:board.weatherType||'clear',timeOfDay:board.timeOfDay||'day',imageId:asset(room,board.image?.dataURL),backgroundId:asset(room,board.backgroundImage?.dataURL),backgroundName:String(board.backgroundImage?.name||'').slice(0,180)};
  initial.relief=reliefEngine.validate(board.relief,board.width,board.height);if(initial.relief&&!initial.imageId)bad('Relevo sem imagem.');
  const tokens=session.tokens.map(t=>sanitizeToken(room,t));
@@ -91,11 +236,35 @@ function makeRoom(session,name,hostName,c){if(!session||!session.board||!Array.i
    doc.grants=[];return doc;
  });
  room.state={id:room.id,name:room.name,revision:0,paused:false,board:initial,tokens,dice:[],sheets,combat:combatRules.empty()};
- const member={id:rid(),secret:rid(20),name:String(hostName||'Mestre').slice(0,40),role:'host',client:c};room.members.set(member.id,member);room.host=member;rooms.set(room.id,room);attach(c,room,member);systemEvent(room,member.name+' criou a sala.');return response(room,member,true);
+ const member={id:rid(),secretHash:null,name:cleanName(hostName,'Mestre'),role:'host',client:c};room.members.set(member.id,member);room.host=member;rooms.set(room.id,room);attach(c,room,member);systemEvent(room,member.name+' criou a mesa.');tunnel.tries=0;startTunnel();return response(room,member,true);
 }
 function attach(c,room,member){if(c.member&&c.member!==member)leave(c,false);if(member.client&&member.client!==c){event(member.client,'room:replaced',{});member.client.member=null;member.client.room=null;}
  member.client=c;c.member=member;c.room=room;room.state.paused=!room.host.client;roomNotify(room);}
-function response(room,member,created=false){return {roomId:room.id,memberId:member.id,role:member.role,hostKey:created?room.hostKey:undefined,memberSecret:member.secret,state:snapshot(room,member),participants:participants(room),chat:room.chat.slice(-100)};}
+function response(room,member,created=false,secret){const isHost=member.role==='host';return {roomId:room.id,memberId:member.id,role:member.role,hostKey:created?room.hostKey:undefined,memberSecret:secret,invite:isHost?room.invite:undefined,tunnel:isHost?tunnelInfo(room):undefined,state:snapshot(room,member),participants:participants(room),chat:room.chat.slice(-100)};}
+const joinLog=new Map();
+function joinAllowed(ip){
+  const now=Date.now(),list=(joinLog.get(ip)||[]).filter(t=>now-t<60000);
+  if(list.length>=LIMITS.joinAttemptsPerMinute){joinLog.set(ip,list);return false;}
+  list.push(now);joinLog.set(ip,list);if(joinLog.size>5000)joinLog.clear();return true;
+}
+function onlineGuests(room){let n=0;for(const m of room.members.values())if(m.role==='guest'&&m.client)n++;return n;}
+function notifyRequests(room){
+  if(!room.host?.client)return;
+  event(room.host.client,'room:requests',[...room.pending.values()].map(r=>({id:r.id,name:r.name,at:r.at})));
+}
+function dropPending(c){
+  const room=c.pendingRoom;if(!room||!c.pendingId)return;
+  room.pending.delete(c.pendingId);c.pendingId=null;c.pendingRoom=null;notifyRequests(room);
+}
+function closeRoom(room){
+  roomBroadcast(room,'room:closed',{});
+  for(const r of room.pending.values()){event(r.client,'room:join:denied',{reason:'A mesa foi encerrada.'});r.client.pendingId=null;r.client.pendingRoom=null;}
+  room.pending.clear();
+  for(const m of room.members.values())if(m.client){m.client.room=null;m.client.member=null;m.client=null;}
+  rooms.delete(room.id);
+  if(shuttingDown){stopTunnel();closePublicClients();return;}
+  setTimeout(()=>{if(!activeRoom()){stopTunnel();closePublicClients();}},1000);
+}
 function releaseLocks(room,member){let changed=false;for(const [id,ownerId] of room.locks)if(ownerId===member.id){room.locks.delete(id);roomBroadcast(room,'room:lock',{id,ownerId,locked:false});changed=true;}if(changed)roomBroadcast(room,'room:locks:reset',{});}
 function leave(c,remove=false){const room=c.room,member=c.member;if(!room||!member)return;c.room=null;c.member=null;if(member.client===c)member.client=null;releaseLocks(room,member);if(member.role!=='host'&&remove)room.members.delete(member.id);room.state.paused=!room.host.client;roomNotify(room);systemEvent(room,member.name+' saiu.');}
 function mutation(room,c,type,payload){room.state.revision++;room.state.paused=!room.host.client;const msg={type,payload,revision:room.state.revision,source:c.member.id};roomBroadcast(room,'room:mutation',msg);return {revision:room.state.revision};}
@@ -113,13 +282,86 @@ function combatStepAllowed(room,t,x,y){const combat=room.state.combat;if(!combat
  const result=combatRules.path(t,room.state.tokens,room.state.board,x,y,max-used);return result;}
 
 function run(c,op,data){const d=data||{};
- if(op==='room:create'){if(c.room)bad('Saia da sala atual antes.');return makeRoom(d.session,d.name,d.hostName,c);}
- if(op==='room:join'){const room=rooms.get(String(d.roomId||''));if(!room)bad('Sala não encontrada neste servidor.');let member;
-   if(d.hostKey&&d.hostKey===room.hostKey)member=room.host;
-   else if(d.memberSecret)member=[...room.members.values()].find(m=>m.secret===d.memberSecret&&m.role!=='host');
-   if(!member){member={id:rid(),secret:rid(20),name:String(d.name||'Jogador').slice(0,40),role:'guest',client:null};room.members.set(member.id,member);}
-   member.name=String(d.name||member.name).slice(0,40);const wasOnline=!!member.client;attach(c,room,member);if(!wasOnline)systemEvent(room,member.name+' entrou.');return response(room,member);}
+ if(op==='room:create'){
+   if(!c.admin)bad('Somente o programa do mestre cria mesas.');
+   if(c.room)bad('Saia da mesa atual antes.');
+   if(activeRoom())bad('Já existe uma mesa aberta. Encerre-a antes.');
+   return makeRoom(d.session,d.name,d.hostName,c);
+ }
+ if(op==='room:join'){
+   if(c.admin){
+     const room=findRoom(d.roomId);
+     if(!room||!safeEqual(d.hostKey,room.hostKey))bad('Mesa não encontrada.');
+     attach(c,room,room.host);notifyRequests(room);return response(room,room.host);
+   }
+   if(c.room)bad('Você já está na mesa.');
+   const room=findRoom(d.roomId);
+   const known=room&&!room.bans.has(c.ip)?memberBySecret(room,d.memberSecret):null;
+   if(known&&known.role==='guest'){
+     const wasOnline=!!known.client;known.ip=c.ip;attach(c,room,known);
+     if(!wasOnline)systemEvent(room,known.name+' voltou.');
+     return response(room,known);
+   }
+   if(!joinAllowed(c.ip))bad('Muitas tentativas. Aguarde um minuto.');
+   if(!room)bad('Convite inválido ou expirado.');
+   if(room.bans.has(c.ip))bad('Você não pode entrar nesta mesa.');
+   if(!safeEqual(String(d.roomId||''),room.invite))bad('Convite inválido ou expirado.');
+   if(c.pendingId)bad('Pedido já enviado. Aguarde o mestre.');
+   if(room.pending.size>=LIMITS.pending)bad('Muitos pedidos na fila. Tente mais tarde.');
+   if(onlineGuests(room)>=LIMITS.guests)bad('A mesa está cheia.');
+   let name=cleanName(d.name,'Jogador');
+   if(/^(mestre|anfitri[aã]o|gm|sistema)$/i.test(name)||name.toLowerCase()===room.host.name.toLowerCase())name=name.slice(0,30)+' (jogador)';
+   const request={id:rid(8),name,ip:c.ip,client:c,at:Date.now()};
+   room.pending.set(request.id,request);c.pendingId=request.id;c.pendingRoom=room;
+   notifyRequests(room);
+   return {pending:true};
+ }
  const room=c.room,member=c.member;if(!room||!member)bad('Entre em uma sala.');const host=member.role==='host';
+ if(op==='room:request:approve'||op==='room:request:deny'){
+   if(!host)bad('Apenas o mestre decide quem entra.');
+   const request=room.pending.get(String(d.requestId||''));if(!request)bad('Pedido não encontrado.');
+   room.pending.delete(request.id);request.client.pendingId=null;request.client.pendingRoom=null;
+   const online=!request.client.socket.destroyed;
+   if(op==='room:request:deny'){
+     if(online){event(request.client,'room:join:denied',{reason:'O mestre recusou o pedido.'});setTimeout(()=>request.client.socket.destroy(),500);}
+     notifyRequests(room);return {};
+   }
+   if(!online){notifyRequests(room);bad('O jogador saiu antes da aprovação.');}
+   if(onlineGuests(room)>=LIMITS.guests){notifyRequests(room);bad('A mesa está cheia.');}
+   const secret=rid(24);
+   const guest={id:rid(),secretHash:hash(secret),name:request.name,role:'guest',client:null,ip:request.ip};
+   room.members.set(guest.id,guest);attach(request.client,room,guest);
+   systemEvent(room,guest.name+' entrou.');
+   event(request.client,'room:join:approved',response(room,guest,false,secret));
+   notifyRequests(room);return {};
+ }
+ if(op==='room:member:kick'){
+   if(!host)bad('Apenas o mestre remove jogadores.');
+   const target=room.members.get(String(d.memberId||''));
+   if(!target||target.role==='host')bad('Jogador não encontrado.');
+   if(d.ban===true&&target.ip&&target.ip!=='sem-ip'){
+     room.bans.add(target.ip);
+     for(const r of [...room.pending.values()])if(r.ip===target.ip){room.pending.delete(r.id);r.client.pendingId=null;r.client.pendingRoom=null;try{r.client.socket.destroy();}catch(_){}}
+     for(const other of clients)if(!other.admin&&other.ip===target.ip&&other!==target.client&&!other.member)try{other.socket.destroy();}catch(_){}
+     notifyRequests(room);
+   }
+   room.members.delete(target.id);releaseLocks(room,target);
+   const kicked=target.client;target.client=null;
+   if(kicked){kicked.room=null;kicked.member=null;event(kicked,'room:kicked',{banned:d.ban===true});setTimeout(()=>kicked.socket.destroy(),500);}
+   roomNotify(room);systemEvent(room,target.name+(d.ban===true?' foi bloqueado.':' foi removido da mesa.'));
+   return {};
+ }
+ if(op==='room:invite:rotate'){
+   if(!host)bad('Apenas o mestre gera convites.');
+   room.invite=rid(16);
+   for(const r of room.pending.values()){event(r.client,'room:join:denied',{reason:'Convite substituído. Peça o link novo.'});r.client.pendingId=null;r.client.pendingRoom=null;}
+   room.pending.clear();notifyRequests(room);
+   return {tunnel:tunnelInfo(room)};
+ }
+ if(op==='room:tunnel:restart'){
+   if(!host)bad('Apenas o mestre controla o link.');
+   stopTunnel();startTunnel();return {tunnel:tunnelInfo(room)};
+ }
  if(op==='room:combat:start'){
    if(!host)bad('Apenas o mestre inicia o combate.');
    const candidates=room.state.tokens.filter(t=>!t.dead&&t.category!=='object'&&t.kind!=='object');
@@ -168,10 +410,10 @@ function run(c,op,data){const d=data||{};
    return {...combatPublish(room,c),combat:room.state.combat};
  }
 
- if(op==='room:leave'){leave(c,true);return {};}
- if(op==='room:close'){if(!host)bad('Apenas o anfitrião pode encerrar.');roomBroadcast(room,'room:closed',{});for(const m of room.members.values())if(m.client){m.client.room=null;m.client.member=null;}rooms.delete(room.id);return {};}
+ if(op==='room:leave'){if(host){closeRoom(room);return {};}leave(c,true);return {};}
+ if(op==='room:close'){if(!host)bad('Apenas o mestre pode encerrar.');closeRoom(room);return {};}
  if(op==='room:state:get')return {state:snapshot(room,member),participants:participants(room),chat:room.chat.slice(-100)};
- if(op==='room:asset:get'){const dataURL=room.assets.get(d.id);if(!dataURL)bad('Arquivo não encontrado.');return {asset:{dataURL}};}
+ if(op==='room:asset:get'){if(!c.admin&&c.socket.writableLength>2*1024*1024)bad('Aguarde o download anterior.');const dataURL=room.assets.get(d.id);if(!dataURL)bad('Arquivo não encontrado.');return {asset:{dataURL}};}
  if(op==='room:chat:send'){
    const text=String(d.text||'').trim();if(!text||text.length>600)bad('Mensagem inválida (máximo 600 caracteres).');
    if(member.lastChat&&Date.now()-member.lastChat<350)bad('Envie mensagens com um pequeno intervalo.');
@@ -311,7 +553,7 @@ function run(c,op,data){const d=data||{};
  if(op==='room:token:rotate'){const t=room.state.tokens.find(t=>t.id===d.id);if(!t||t.locked)bad('Miniatura bloqueada.');if(!permitted(t))bad('Miniatura não atribuída a você.');if(!host&&room.locks.get(d.id)!==member.id)bad('Miniatura não selecionada.');combatCurrent(room,t);number(d.delta,-360,360);if(room.state.combat.enabled)combatRecord(room);t.rotation=(((t.rotation||0)+d.delta)%360+360)%360;return room.state.combat.enabled?combatPublish(room,c):mutation(room,c,'token:rotate',{id:t.id,rotation:t.rotation});}
  if(op==='room:dice:roll'){const sides={d4:4,d6:6,d8:8,d10:10,d12:12,d20:20,d100:100};const rolls=d.rolls||[];if(!Array.isArray(rolls)||!rolls.length||rolls.length>7)bad('Rolagem inválida.');let count=0;for(const r of rolls){if(!sides[r.type])bad('Dado inválido.');number(r.count,1,30);number(r.modifier,-10000,10000);count+=r.count;}if(count>40)bad('Limite de 40 dados.');const style=diceStyle.normalize(d.style,d.color);const dice=[];let i=0;for(const r of rolls)for(let j=0;j<r.count;j++){const point=d.placements?.[i++]||{};dice.push({id:rid(6),type:r.type,face:crypto.randomInt(1,sides[r.type]+1),color:style.color,x:Number(point.x)||0,z:Number(point.z)||0,seed:crypto.randomInt(0,4294967295)});}
  const total=dice.reduce((n,item)=>n+item.face,0)+rolls.reduce((n,r)=>n+r.modifier,0),batch={id:rid(8),ownerId:member.id,ownerName:member.name,rolls,dice,total,style,createdAt:Date.now()};const cleared=room.state.dice.map(b=>b.id);room.state.dice=[batch];mutation(room,c,'dice:roll',{batch,cleared});return {batch,cleared};}
- if(op==='room:dice:dismiss'){const ids=room.state.dice.map(b=>b.id);room.state.dice=[];mutation(room,c,'dice:clear',{ids});return {ids};}
+ if(op==='room:dice:dismiss'){const ids=room.state.dice.filter(b=>host||b.ownerId===member.id).map(b=>b.id);room.state.dice=[];mutation(room,c,'dice:clear',{ids});return {ids};}
  if(op==='room:dice:clear'){let ids;if(d.batchId){const batch=room.state.dice.find(b=>b.id===d.batchId);if(!batch)bad('Rolagem ausente.');if(!host&&batch.ownerId!==member.id)bad('Sem permissão.');ids=[batch.id];}else if(host&&d.all)ids=room.state.dice.map(b=>b.id);else ids=room.state.dice.filter(b=>b.ownerId===member.id).map(b=>b.id);room.state.dice=room.state.dice.filter(b=>!ids.includes(b.id));mutation(room,c,'dice:clear',{ids});return {ids};}
  if(!host)bad('Apenas o anfitrião pode alterar o cenário.');
  if(op==='room:map:asset'){if(typeof d.dataURL!=='string'||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=\s]+$/.test(d.dataURL))bad('Imagem inválida.');return {id:asset(room,d.dataURL)};}
@@ -345,14 +587,87 @@ function run(c,op,data){const d=data||{};
  if(op==='room:board:set'){if(room.state.combat.enabled)bad('Encerre o combate para redimensionar ou reposicionar o mapa.');number(d.width,1,100);number(d.height,1,100);room.state.board.width=d.width;room.state.board.height=d.height;room.state.board.relief=null;const pos=d.positions||[];for(const entry of pos){const t=room.state.tokens.find(t=>t.id===entry.id);if(t){t.gridX=entry.gridX;t.gridY=entry.gridY;}}return mutation(room,c,'board:set',{width:d.width,height:d.height,gridColor:room.state.board.gridColor,weatherType:room.state.board.weatherType,timeOfDay:room.state.board.timeOfDay,positions:pos});}
  bad('Evento desconhecido: '+op);
 }
-function handleMessage(c,text){let msg;try{msg=JSON.parse(text);}catch(_){return;}if(!msg||typeof msg.event!=='string'||!Number.isInteger(msg.id))return;let response;try{response={ok:true,...run(c,msg.event,msg.data)};}catch(err){response={ok:false,error:err.message};}send(c,{ack:msg.id,response});}
-function parseFrames(c){let b=c.buffer;while(b.length>=2){const first=b[0],opcode=first&15,masked=!!(b[1]&128),small=b[1]&127;let len=small,offset=2;
- if(small===126){if(b.length<4)break;len=b.readUInt16BE(2);offset=4;}else if(small===127){if(b.length<10)break;const n=b.readBigUInt64BE(2);if(n>BigInt(20e6)){c.socket.destroy();return;}len=Number(n);offset=10;}
- if(!masked||len>20e6){c.socket.destroy();return;}if(b.length<offset+4+len)break;const mask=b.subarray(offset,offset+4);offset+=4;const data=b.subarray(offset,offset+len);for(let i=0;i<len;i++)data[i]^=mask[i%4];b=b.subarray(offset+len);
- if(opcode===8){c.socket.end();break;}if(opcode===9){c.socket.write(Buffer.from([0x8a,0]));continue;}if(opcode===1&&(first&0x80))handleMessage(c,data.toString('utf8'));
+function allowMessage(c){
+  const now=Date.now(),b=c.bucket;
+  b.tokens=Math.min(LIMITS.messageBurst,b.tokens+(now-b.last)/1000*LIMITS.messagesPerSecond);b.last=now;
+  if(b.tokens<1){b.tokens-=1;if(b.tokens<-LIMITS.messageBurst)c.socket.destroy();return false;}
+  b.tokens-=1;return true;
+}
+function handleMessage(c,text){
+  let msg;try{msg=JSON.parse(text);}catch(_){return;}
+  if(!msg||typeof msg!=='object'||typeof msg.event!=='string'||msg.event.length>40||!Number.isInteger(msg.id))return;
+  if(msg.data!==undefined&&msg.data!==null&&(typeof msg.data!=='object'||Array.isArray(msg.data))){send(c,{ack:msg.id,response:{ok:false,error:'Mensagem inválida.'}});return;}
+  if(!allowMessage(c)){send(c,{ack:msg.id,response:{ok:false,error:'Muitas ações seguidas. Aguarde.'}});return;}
+  let response;
+  try{response={ok:true,...run(c,msg.event,msg.data)};}
+  catch(err){
+    const visible=err instanceof UserError||err.constructor===Error;
+    if(!visible)console.error('[gargoyleVTT] erro interno em',msg.event,err);
+    response={ok:false,error:visible?err.message:'Erro interno.'};
+  }
+  send(c,{ack:msg.id,response});
+}
+function parseFrames(c){let b=c.buffer;const limit=c.admin?LIMITS.adminFrame:LIMITS.publicFrame;
+ while(b.length>=2){const first=b[0],opcode=first&15,masked=!!(b[1]&128),small=b[1]&127;let len=small,offset=2;
+ if(small===126){if(b.length<4)break;len=b.readUInt16BE(2);offset=4;}else if(small===127){if(b.length<10)break;const n=b.readBigUInt64BE(2);if(n>BigInt(limit)){c.socket.destroy();return;}len=Number(n);offset=10;}
+ if(!masked||len>limit){c.socket.destroy();return;}if(b.length<offset+4+len)break;const mask=b.subarray(offset,offset+4);offset+=4;const data=b.subarray(offset,offset+len);for(let i=0;i<len;i++)data[i]^=mask[i%4];b=b.subarray(offset+len);
+ c.lastSeen=Date.now();
+ if(opcode===8){c.socket.end();break;}if(opcode===9){c.socket.write(Buffer.from([0x8a,0]));continue;}if(opcode===10)continue;
+ if(opcode===1&&(first&0x80))handleMessage(c,data.toString('utf8'));else if(opcode!==0&&opcode!==1){c.socket.destroy();return;}
  }c.buffer=b;}
-server.on('upgrade',(req,socket,head)=>{if(new URL(req.url,'http://localhost').pathname!=='/ws'||req.headers.upgrade?.toLowerCase()!=='websocket'||!req.headers['sec-websocket-key']){socket.destroy();return;}
- const key=crypto.createHash('sha1').update(req.headers['sec-websocket-key']+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+key+'\r\n\r\n');const c={socket,buffer:Buffer.alloc(0),room:null,member:null};clients.add(c);
- socket.on('data',data=>{c.buffer=Buffer.concat([c.buffer,data]);if(c.buffer.length>22e6){socket.destroy();return;}try{parseFrames(c);}catch(e){socket.destroy();}});socket.on('close',()=>{clients.delete(c);leave(c,false);});socket.on('error',()=>{});if(head.length)socket.emit('data',head);
+function publicIp(req){const ip=String(req.headers['cf-connecting-ip']||'').trim();return /^[0-9a-f:.]{2,45}$/i.test(ip)?ip:'sem-ip';}
+function upgrade(req,socket,head,admin){
+  const refuse=(code,text)=>{try{socket.end('HTTP/1.1 '+code+' '+text+'\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');}catch(_){}socket.destroy();};
+  let pathname='';try{pathname=new URL(req.url,'http://localhost').pathname;}catch(_){}
+  const key=String(req.headers['sec-websocket-key']||'');
+  if(pathname!=='/ws'||req.headers.upgrade?.toLowerCase()!=='websocket'||req.headers['sec-websocket-version']!=='13'||!/^[A-Za-z0-9+/]{22}==$/.test(key))return refuse(400,'Bad Request');
+  const host=String(req.headers.host||''),origin=String(req.headers.origin||'');
+  let ip='local';
+  if(admin){if(!ADMIN_HOSTS.has(host)||!ADMIN_ORIGINS.has(origin))return refuse(403,'Forbidden');}
+  else{
+    const pub=publicHost();
+    if(!pub||host!==pub||origin!=='https://'+pub)return refuse(403,'Forbidden');
+    ip=publicIp(req);
+    const room=activeRoom();
+    if(!room)return refuse(403,'Forbidden');
+    if(room.bans.has(ip))return refuse(403,'Forbidden');
+    let total=0,same=0;for(const c of clients)if(!c.admin){total++;if(c.ip===ip)same++;}
+    if(total>=LIMITS.publicConnections||same>=LIMITS.connectionsPerIp)return refuse(429,'Too Many Requests');
+  }
+  const accept=crypto.createHash('sha1').update(key+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+  socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+accept+'\r\n\r\n');
+  const c={socket,buffer:Buffer.alloc(0),room:null,member:null,admin,ip,lastSeen:Date.now(),bucket:{tokens:LIMITS.messageBurst,last:Date.now()},pendingId:null,pendingRoom:null};
+  clients.add(c);
+  const limit=admin?LIMITS.adminFrame:LIMITS.publicFrame;
+  socket.on('data',data=>{c.buffer=Buffer.concat([c.buffer,data]);if(c.buffer.length>limit+16){socket.destroy();return;}try{parseFrames(c);}catch(e){socket.destroy();}});
+  socket.on('close',()=>{clients.delete(c);dropPending(c);leave(c,false);});
+  socket.on('end',()=>socket.destroy());
+  if(!admin)setTimeout(()=>{if(!c.room&&!c.pendingId)socket.destroy();},LIMITS.idleUnjoinedMs).unref();
+  socket.on('error',()=>{});
+  if(head.length)socket.emit('data',head);
+}
+adminServer.on('upgrade',(req,socket,head)=>upgrade(req,socket,head,true));
+publicServer.on('upgrade',(req,socket,head)=>upgrade(req,socket,head,false));
+setInterval(()=>{const now=Date.now();for(const c of clients){
+  if(now-c.lastSeen>LIMITS.deadMs){c.socket.destroy();continue;}
+  try{c.socket.write(Buffer.from([0x89,0]));}catch(_){}
+}},LIMITS.pingMs).unref();
+
+function shutdown(){
+  if(shuttingDown)return;shuttingDown=true;
+  const room=activeRoom();if(room)closeRoom(room);
+  stopTunnel();
+  for(const c of clients){try{c.socket.destroy();}catch(_){}}
+  adminServer.close();publicServer.close();
+  setTimeout(()=>process.exit(0),200).unref();
+}
+process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);process.on('exit',()=>stopTunnel());
+if(process.parentPort)process.parentPort.on('message',e=>{if(e?.data?.type==='shutdown')shutdown();});
+
+adminServer.listen(ADMIN_PORT,'127.0.0.1',()=>{
+  publicServer.listen(PUBLIC_PORT,'127.0.0.1',()=>{
+    console.log('\ngargoyleVTT pronto: abra http://127.0.0.1:'+ADMIN_PORT);
+    console.log('O link para os jogadores aparece na aba Mesa online depois de criar a mesa.\n');
+    if(process.parentPort)process.parentPort.postMessage({type:'ready'});
+  });
 });
-server.listen(PORT,'0.0.0.0',()=>{console.log('\ngargoyleVTT alpha 0.3.31 ONLINE — servidor iniciado');console.log('Neste PC: http://localhost:'+PORT);for(const addr of addresses())console.log('Na rede local: http://'+addr+':'+PORT);console.log('Mantenha esta janela aberta enquanto a mesa estiver online.\n');});

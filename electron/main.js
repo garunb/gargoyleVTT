@@ -1,151 +1,196 @@
 'use strict';
-// Processo principal do aplicativo: liga o servidor do VTT, abre a janela,
-// cuida do link público (Cloudflare) e das atualizações automáticas.
-const { app, BrowserWindow, Menu, dialog, shell, utilityProcess } = require('electron');
+// Processo principal: liga o servidor do VTT só em 127.0.0.1, abre a janela
+// com permissões mínimas e cuida das atualizações sem interromper a partida.
+// O túnel da Cloudflare é ligado e desligado pelo próprio servidor, só quando
+// o mestre cria a mesa online.
+const { app, BrowserWindow, Menu, dialog, shell, session, utilityProcess } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
-const { spawn } = require('child_process');
 
 let autoUpdater = null;
 try { ({ autoUpdater } = require('electron-updater')); } catch (_) { autoUpdater = null; }
 
-const PORT = 47300;
-const ORIGIN = `http://localhost:${PORT}`;
+const ADMIN_PORT = 47300;
+const PUBLIC_PORT = 47301;
+const ORIGIN = `http://127.0.0.1:${ADMIN_PORT}`;
 const APP_DIR = path.join(__dirname, '..', 'app');
 const ICON = path.join(__dirname, '..', 'build', 'icon.png');
+const ALLOWED_PERMISSIONS = new Set(['fullscreen', 'clipboard-sanitized-write']);
 
 let mainWindow = null;
+let launcher = null;
 let server = null;
 let serverReady = false;
-let tunnel = null;
-let tunnelState = 'desligada';
 let quitting = false;
-let settings = {};
+let updateReady = null;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const dataDir = () => app.getPath('userData');
-const publicUrlFile = () => path.join(dataDir(), 'garu-public-url.txt');
-const settingsFile = () => path.join(dataDir(), 'config.json');
-
-function readSettings() {
-  try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')); } catch (_) { return {}; }
-}
-function saveSettings() {
-  try { fs.writeFileSync(settingsFile(), JSON.stringify(settings, null, 2)); } catch (_) {}
-}
-function clearPublicUrl() {
-  try { fs.unlinkSync(publicUrlFile()); } catch (_) {}
-}
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', () => {
-    if (!mainWindow) return;
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.focus();
+    const win = mainWindow || launcher;
+    if (!win) return;
+    if (win.isMinimized()) win.restore();
+    win.focus();
   });
   app.whenReady().then(start);
 }
 
 // ---------- Servidor ----------
 
-function ping() {
+function getJSON(pathname) {
   return new Promise(resolve => {
-    const req = http.get(`http://127.0.0.1:${PORT}/api/network`, res => {
-      res.resume();
-      resolve(res.statusCode === 200);
+    const req = http.get({ host: '127.0.0.1', port: ADMIN_PORT, path: pathname, headers: { Host: `127.0.0.1:${ADMIN_PORT}` } }, res => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', d => { if (body.length < 100000) body += d; });
+      res.on('end', () => { try { resolve(res.statusCode === 200 ? JSON.parse(body) : null); } catch (_) { resolve(null); } });
     });
-    req.on('error', () => resolve(false));
-    req.setTimeout(1500, () => { req.destroy(); resolve(false); });
+    req.on('error', () => resolve(null));
+    req.setTimeout(1500, () => { req.destroy(); resolve(null); });
   });
 }
 
+function portInUse(port) {
+  return new Promise(resolve => {
+    const req = http.get({ host: '127.0.0.1', port, path: '/' }, res => { res.resume(); resolve(true); });
+    req.on('error', () => resolve(false));
+    req.setTimeout(1000, () => { req.destroy(); resolve(false); });
+  });
+}
+
+function cloudflaredPath() {
+  const name = process.platform === 'win32' ? 'cloudflared.exe' : 'cloudflared';
+  const file = app.isPackaged
+    ? path.join(process.resourcesPath, 'cloudflared', name)
+    : path.join(__dirname, '..', 'resources', 'cloudflared', name);
+  return fs.existsSync(file) ? file : '';
+}
+
 async function startServer() {
-  if (await ping()) {
-    throw new Error(`Já existe um servidor do gargoyleVTT aberto neste computador (porta ${PORT}). Feche-o e abra o programa de novo.`);
+  if (await portInUse(ADMIN_PORT) || await portInUse(PUBLIC_PORT)) {
+    throw new Error(`Já existe um gargoyleVTT aberto neste computador (portas ${ADMIN_PORT} e ${PUBLIC_PORT}). Feche-o e abra o programa de novo.`);
   }
-  clearPublicUrl();
   const log = [];
   let exited = false;
-  server = utilityProcess.fork(path.join(__dirname, 'servidor-inicio.js'), [], {
+  const env = { ...process.env, GARU_ADMIN_PORT: String(ADMIN_PORT), GARU_PUBLIC_PORT: String(PUBLIC_PORT), GARU_CLOUDFLARED: cloudflaredPath() };
+  delete env.PORT;
+  delete env.NODE_OPTIONS;
+  server = utilityProcess.fork(path.join(APP_DIR, 'servidor.js'), [], {
     cwd: APP_DIR,
     stdio: 'pipe',
     serviceName: 'gargoyleVTT servidor',
-    env: { ...process.env, PORT: String(PORT), GARU_PUBLIC_URL_FILE: publicUrlFile() }
+    env
   });
-  server.stdout?.on('data', d => log.push(String(d)));
-  server.stderr?.on('data', d => log.push(String(d)));
+  server.stdout?.on('data', d => { log.push(String(d)); if (log.length > 200) log.shift(); });
+  server.stderr?.on('data', d => { log.push(String(d)); if (log.length > 200) log.shift(); });
   server.on('exit', () => {
     exited = true;
     server = null;
     if (serverReady && !quitting) {
-      dialog.showErrorBox('gargoyleVTT', 'O servidor do VTT parou de funcionar. O programa será fechado.\n\n' + log.join('').slice(-1500));
+      dialog.showErrorBox('gargoyleVTT', 'O servidor do VTT parou. O programa será fechado.\n\n' + log.join('').slice(-1500));
       app.quit();
     }
   });
   for (let i = 0; i < 80; i++) {
     if (exited) throw new Error('O servidor do VTT não conseguiu iniciar.\n\n' + log.join('').slice(-1500));
-    if (await ping()) { serverReady = true; return; }
+    if (await getJSON('/api/network')) { serverReady = true; return; }
     await sleep(250);
   }
   throw new Error('O servidor do VTT demorou demais para responder.');
 }
 
-// ---------- Mesa online (túnel da Cloudflare) ----------
-
-function cloudflaredPath() {
-  const name = process.platform === 'win32' ? 'cloudflared.exe' : 'cloudflared';
-  return app.isPackaged
-    ? path.join(process.resourcesPath, 'cloudflared', name)
-    : path.join(__dirname, '..', 'resources', 'cloudflared', name);
+async function stopServer() {
+  const proc = server;
+  if (!proc) return;
+  try { proc.postMessage({ type: 'shutdown' }); } catch (_) {}
+  for (let i = 0; i < 20 && server; i++) await sleep(100);
+  if (server) { try { server.kill(); } catch (_) {} }
+  server = null;
 }
 
-function setTunnelState(state) {
-  tunnelState = state;
-  buildMenu();
+// ---------- Segurança das janelas ----------
+
+function isAppUrl(url) {
+  try { return new URL(url).origin === ORIGIN; } catch (_) { return false; }
 }
 
-function startTunnel() {
-  if (tunnel) return;
-  const bin = cloudflaredPath();
-  if (!fs.existsSync(bin)) { setTunnelState('indisponível'); return; }
-  if (process.platform !== 'win32') { try { fs.chmodSync(bin, 0o755); } catch (_) {} }
-  clearPublicUrl();
-  setTunnelState('conectando');
-  const child = spawn(bin, ['tunnel', '--url', `http://127.0.0.1:${PORT}`, '--no-autoupdate'], { windowsHide: true });
-  tunnel = child;
-  let found = false;
-  const onData = chunk => {
-    if (found) return;
-    const match = String(chunk).match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
-    if (!match) return;
-    found = true;
-    try { fs.writeFileSync(publicUrlFile(), match[0]); } catch (_) {}
-    setTunnelState('ligada');
-  };
-  child.stdout.on('data', onData);
-  child.stderr.on('data', onData);
-  child.on('error', () => {});
-  child.on('exit', () => {
-    if (tunnel === child) tunnel = null;
-    clearPublicUrl();
-    if (!quitting) setTunnelState(settings.online === false ? 'desligada' : 'sem conexão');
+function openOutside(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol === 'https:') shell.openExternal(u.href);
+  } catch (_) {}
+}
+
+function harden(contents) {
+  contents.setWindowOpenHandler(({ url }) => {
+    if (isAppUrl(url)) {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          width: 1280,
+          height: 720,
+          backgroundColor: '#000000',
+          autoHideMenuBar: true,
+          icon: ICON,
+          webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false }
+        }
+      };
+    }
+    openOutside(url);
+    return { action: 'deny' };
   });
+  const guard = (event, url) => {
+    if (isAppUrl(url)) return;
+    event.preventDefault();
+    openOutside(url);
+  };
+  contents.on('will-navigate', guard);
+  contents.on('will-redirect', guard);
+  contents.on('will-attach-webview', event => event.preventDefault());
 }
 
-function stopTunnel() {
-  const child = tunnel;
-  tunnel = null;
-  clearPublicUrl();
-  if (child) { try { child.kill(); } catch (_) {} }
-  setTunnelState('desligada');
+function setupSessionSecurity() {
+  const ses = session.defaultSession;
+  ses.setPermissionRequestHandler((wc, permission, callback, details) => {
+    callback(ALLOWED_PERMISSIONS.has(permission) && isAppUrl(details.requestingUrl || wc.getURL()));
+  });
+  ses.setPermissionCheckHandler((wc, permission, origin) => ALLOWED_PERMISSIONS.has(permission) && origin === ORIGIN);
+  ses.setDevicePermissionHandler(() => false);
+  app.on('web-contents-created', (_, contents) => harden(contents));
 }
 
-// ---------- Janela ----------
+// Tela inicial: escolhe entre jogar local ou online e abre a janela da mesa.
+function createLauncher() {
+  launcher = new BrowserWindow({
+    width: 560,
+    height: 420,
+    resizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    show: false,
+    title: 'gargoyleVTT',
+    backgroundColor: '#0b090e',
+    icon: ICON,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false }
+  });
+  launcher.setMenu(null);
+  launcher.once('ready-to-show', () => launcher.show());
+  launcher.webContents.on('will-navigate', (event, url) => {
+    if (!isAppUrl(url)) return;
+    event.preventDefault();
+    const mode = new URL(url).searchParams.get('modo') === 'online' ? 'online' : 'local';
+    if (!mainWindow) createWindow(mode);
+    launcher.close();
+  });
+  launcher.on('closed', () => { launcher = null; });
+  launcher.loadURL(ORIGIN + '/inicio.html');
+}
 
-function createWindow() {
+function createWindow(mode = 'local') {
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 900,
@@ -155,46 +200,37 @@ function createWindow() {
     title: 'gargoyleVTT',
     backgroundColor: '#0b090e',
     icon: ICON,
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false }
   });
   mainWindow.once('ready-to-show', () => { mainWindow.maximize(); mainWindow.show(); });
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith(ORIGIN)) {
-      return {
-        action: 'allow',
-        overrideBrowserWindowOptions: {
-          width: 1280,
-          height: 720,
-          backgroundColor: '#000000',
-          autoHideMenuBar: true,
-          icon: ICON,
-          webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
-        }
-      };
-    }
-    if (/^https?:\/\//.test(url)) shell.openExternal(url);
-    return { action: 'deny' };
-  });
-  mainWindow.webContents.on('will-navigate', (event, url) => {
-    if (url.startsWith(ORIGIN)) return;
+  let closeConfirmed = false;
+  mainWindow.on('close', async event => {
+    if (quitting || closeConfirmed) return;
     event.preventDefault();
-    if (/^https?:\/\//.test(url)) shell.openExternal(url);
+    const status = await getJSON('/api/network');
+    if (!status?.roomActive || !status.players) {
+      closeConfirmed = true;
+      mainWindow?.close();
+    } else {
+      const answer = await dialog.showMessageBox(mainWindow, {
+        type: 'warning',
+        buttons: ['Fechar e encerrar a mesa', 'Cancelar'],
+        defaultId: 1,
+        cancelId: 1,
+        title: 'Mesa online aberta',
+        message: 'Há jogadores conectados.',
+        detail: 'Fechar o programa encerra a mesa e desconecta todos.'
+      });
+      if (answer.response === 0) { quitting = true; app.quit(); }
+    }
   });
   mainWindow.on('closed', () => { mainWindow = null; });
-  mainWindow.loadURL(ORIGIN + '/');
+  mainWindow.loadURL(ORIGIN + '/?modo=' + mode);
 }
 
 // ---------- Menu ----------
 
 function buildMenu() {
-  const status = {
-    'ligada': 'Mesa online: ligada',
-    'conectando': 'Mesa online: conectando…',
-    'desligada': 'Mesa online: desligada',
-    'sem conexão': 'Mesa online: sem conexão',
-    'indisponível': 'Mesa online: indisponível nesta instalação'
-  }[tunnelState] || 'Mesa online';
-  const online = tunnelState === 'ligada' || tunnelState === 'conectando';
   const template = [
     {
       label: 'gargoyleVTT',
@@ -202,19 +238,9 @@ function buildMenu() {
         { label: 'Recarregar', accelerator: 'F5', click: () => mainWindow?.webContents.reload() },
         { label: 'Tela cheia', role: 'togglefullscreen' },
         { type: 'separator' },
-        { label: 'Abrir pasta de dados', click: () => shell.openPath(dataDir()) },
+        { label: 'Abrir pasta de dados', click: () => shell.openPath(app.getPath('userData')) },
         { type: 'separator' },
         { label: 'Sair', role: 'quit' }
-      ]
-    },
-    {
-      label: 'Mesa online',
-      submenu: [
-        { label: status, enabled: false },
-        { type: 'separator' },
-        online
-          ? { label: 'Desligar mesa online', click: () => { settings.online = false; saveSettings(); stopTunnel(); } }
-          : { label: 'Ligar mesa online', click: () => { settings.online = true; saveSettings(); startTunnel(); } }
       ]
     },
     {
@@ -234,26 +260,35 @@ function buildMenu() {
 
 let manualCheck = false;
 
+async function offerRestart() {
+  if (!updateReady || !mainWindow) return;
+  const status = await getJSON('/api/network');
+  if (status?.roomActive) return; // instala ao fechar o programa, sem interromper a partida
+  const answer = await dialog.showMessageBox(mainWindow, {
+    type: 'info',
+    buttons: ['Reiniciar agora', 'Depois'],
+    defaultId: 0,
+    cancelId: 1,
+    title: 'Atualização pronta',
+    message: `A versão ${updateReady} foi baixada.`,
+    detail: 'Se escolher Depois, ela será instalada quando você fechar o programa.'
+  });
+  if (answer.response === 0) {
+    quitting = true;
+    await stopServer();
+    autoUpdater.quitAndInstall();
+  } else {
+    updateReady = null;
+  }
+}
+
 function setupUpdates() {
   if (!app.isPackaged || !autoUpdater) return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
-  autoUpdater.on('update-downloaded', async info => {
-    const answer = await dialog.showMessageBox(mainWindow, {
-      type: 'info',
-      buttons: ['Reiniciar agora', 'Depois'],
-      defaultId: 0,
-      cancelId: 1,
-      title: 'Atualização pronta',
-      message: `A versão ${info.version} foi baixada.`,
-      detail: 'Se escolher Depois, ela será instalada quando você fechar o programa.'
-    });
-    if (answer.response === 0) {
-      quitting = true;
-      cleanup();
-      autoUpdater.quitAndInstall();
-    }
-  });
+  autoUpdater.allowDowngrade = false;
+  autoUpdater.allowPrerelease = false;
+  autoUpdater.on('update-downloaded', info => { updateReady = info.version; offerRestart(); });
   autoUpdater.on('error', () => {
     if (!manualCheck) return;
     manualCheck = false;
@@ -272,6 +307,8 @@ async function checkUpdates(manual) {
     const latest = result?.updateInfo?.version;
     if (!latest || latest === app.getVersion()) {
       dialog.showMessageBox(mainWindow, { type: 'info', title: 'Atualizações', message: `Você já está na versão mais recente (${app.getVersion()}).` });
+    } else if (updateReady) {
+      offerRestart();
     } else {
       dialog.showMessageBox(mainWindow, { type: 'info', title: 'Atualizações', message: `Baixando a versão ${latest}. Aviso quando terminar.` });
     }
@@ -285,27 +322,26 @@ async function checkUpdates(manual) {
 // ---------- Início e fim ----------
 
 async function start() {
-  settings = readSettings();
+  setupSessionSecurity();
   buildMenu();
   try {
     await startServer();
   } catch (error) {
     dialog.showErrorBox('gargoyleVTT', error.message);
     quitting = true;
-    cleanup();
+    await stopServer();
     app.quit();
     return;
   }
-  createWindow();
-  if (settings.online !== false) startTunnel();
+  createLauncher();
   setupUpdates();
 }
 
-function cleanup() {
-  if (tunnel) { try { tunnel.kill(); } catch (_) {} tunnel = null; }
-  clearPublicUrl();
-  if (server) { try { server.kill(); } catch (_) {} server = null; }
-}
-
-app.on('before-quit', () => { quitting = true; cleanup(); });
+let cleaned = false;
+app.on('before-quit', event => {
+  quitting = true;
+  if (cleaned) return;
+  event.preventDefault();
+  stopServer().finally(() => { cleaned = true; app.quit(); });
+});
 app.on('window-all-closed', () => app.quit());

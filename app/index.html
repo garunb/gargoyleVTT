@@ -1559,6 +1559,9 @@ html.garu-display-mode #garu-vtt #hud-relief-notice{display:none!important;}
 @keyframes garg-style-shadow{0%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(1.3)}25%{opacity:.85}100%{opacity:0;transform:rotate(calc(var(--angle) + 60deg)) translateY(-18px) scale(.3)}}
 @media(prefers-reduced-motion:reduce){#garu-vtt #vtt-dice-result .vtt-dice-result-fx{display:none!important;}}
 
+#garu-vtt .vtt-member{display:flex;align-items:center;gap:6px;}
+#garu-vtt .vtt-member-actions{display:flex;gap:4px;margin-left:auto;}
+#garu-vtt .vtt-member-actions button{padding:3px 7px;font-size:11px;}
 </style>
 </head>
 <body>
@@ -1835,7 +1838,7 @@ html.garu-display-mode #garu-vtt #hud-relief-notice{display:none!important;}
             <label for="vtt-room-name">Nome da sala</label>
             <input id="vtt-room-name" type="text" maxlength="70" placeholder="A Fortaleza Esquecida">
           </div>
-          <button type="button" class="vtt-action vtt-action-primary" id="vtt-room-create">Criar sala deste tabuleiro</button>
+          <button type="button" class="vtt-action vtt-action-primary" id="vtt-room-create" title="Gera um link para os jogadores">Criar mesa online</button>
           <div class="vtt-network-divider">Ou entre numa sala</div>
           <div class="vtt-field">
             <label for="vtt-room-join-id">Código da sala</label>
@@ -1849,10 +1852,16 @@ html.garu-display-mode #garu-vtt #hud-relief-notice{display:none!important;}
               <input id="vtt-invite-link" type="text" readonly aria-label="Link para convidados">
             </div>
             <button type="button" class="vtt-action" id="vtt-copy-link">Copiar link de convite</button>
+            <div id="vtt-room-host-tools" hidden>
+              <button type="button" class="vtt-action" id="vtt-invite-rotate" title="O link anterior deixa de funcionar">Novo convite</button>
+              <button type="button" class="vtt-action" id="vtt-tunnel-retry" hidden>Tentar de novo</button>
+              <div class="vtt-room-id-label" id="vtt-room-requests-label" hidden>Pedidos de entrada</div>
+              <ul id="vtt-room-requests" class="vtt-room-members" aria-label="Pedidos de entrada"></ul>
+            </div>
             <div class="vtt-room-id-label">Participantes</div>
             <ul id="vtt-room-members" class="vtt-room-members" aria-label="Participantes da sala"></ul>
             <button type="button" class="vtt-action" id="vtt-room-leave">Sair da sala</button>
-            <button type="button" class="vtt-action vtt-action-danger" id="vtt-room-close" hidden>Encerrar sala para todos</button>
+            <button type="button" class="vtt-action vtt-action-danger" id="vtt-room-close" hidden>Encerrar mesa</button>
           </div>
           
         </section>
@@ -1874,6 +1883,10 @@ html.garu-display-mode #garu-vtt #hud-relief-notice{display:none!important;}
       </details>
       <details class="vtt-accordion" id="vtt-accordion-settings" open>
         <summary>Ajustes</summary>
+        <div class="vtt-field" title="Leve: menos animação e resolução, para computadores modestos">
+          <label for="vtt-performance">Desempenho</label>
+          <select id="vtt-performance"><option value="auto">Automático</option><option value="high">Alto</option><option value="light">Leve</option></select>
+        </div>
         <section class="vtt-theme-panel" aria-label="Aparência da interface">
             <h2 class="vtt-theme-heading">Tema</h2>
             <div class="vtt-theme-colors" role="group" aria-label="Cores do tema">
@@ -2080,7 +2093,7 @@ html.garu-display-mode #garu-vtt #hud-relief-notice{display:none!important;}
 <div id="vtt-toast" class="vtt-toast" role="status" aria-live="polite"></div>
     </div>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="./vendor/three.min.js"></script>
   <script src="./dados-estilo.js"></script>
   <script src="./rede.js"></script>
   <script src="./combate-regras.js"></script>
@@ -2668,6 +2681,12 @@ global.GaruDiceSystem=Object.freeze({create,validRolls,validateHistory,SIDES});
 
 </script>
   <script>
+/* Luzes de efeito (tocha, fogueira, morte): marcadores leves. O renderizador
+   transforma só as mais fortes em luz de verdade, com um número fixo de luzes. */
+window.GaruEffectLight=class GaruEffectLight extends THREE.Object3D{
+  constructor(color,intensity=1,distance=0,decay=2){super();this.isEffectLight=true;this.color=new THREE.Color(color);this.intensity=intensity;this.distance=distance;this.decay=decay;}
+  dispose(){}
+};
 /* Modelos de cenário */
 (function(){
 'use strict';
@@ -2748,7 +2767,7 @@ function create(key,token,THREE,iconTexture){
    for(let i=0;i<7;i++){const a=2*Math.PI*i/7;ball(.12,stone,.34*Math.cos(a),.07,.34*Math.sin(a));}
    const flame=mesh(new THREE.ConeGeometry(.17,.65,7),orange,0,.43,0);
    const core=mesh(new THREE.ConeGeometry(.095,.39,6),gold,0,.38,.04);
-   const light=new THREE.PointLight('#ff8e31',1.15,3.5,2);light.position.set(0,.62,0);group.add(light);
+   const light=new window.GaruEffectLight('#ff8e31',1.15,3.5,2);light.position.set(0,.62,0);group.add(light);
  }else if(key==='crate'){
    box(.76,.74,.76,wood,0,.39,0);
    for(const x of [-.33,.33])for(const z of [-.33,.33])box(.075,.78,.075,darkWood,x,.40,z);
@@ -3109,6 +3128,38 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
   try{d20Enabled=localStorage.getItem(d20Storage)!=='off';}catch(_){}
   d20Toggle.checked=d20Enabled;
   const d20Light=new THREE.PointLight(0xffd078,0,8,2);scene.add(d20Light);
+  const LIGHT_POOL=4,poolLights=[],effectCandidates=[],effectPos=new THREE.Vector3();
+  for(let i=0;i<LIGHT_POOL;i++){const l=new THREE.PointLight(0xffffff,0,1,2);l.name='GARU_EFFECT_LIGHT_'+i;scene.add(l);poolLights.push(l);}
+  function updateEffectLights(){
+    effectCandidates.length=0;
+    scene.traverseVisible(o=>{if(o.isEffectLight&&o.intensity>.001){o.getWorldPosition(effectPos);o.userData.wx=effectPos.x;o.userData.wy=effectPos.y;o.userData.wz=effectPos.z;
+      const dx=effectPos.x-camera.position.x,dy=effectPos.y-camera.position.y,dz=effectPos.z-camera.position.z;
+      o.userData.score=o.intensity/(1+.02*(dx*dx+dy*dy+dz*dz));effectCandidates.push(o);}});
+    if(effectCandidates.length>LIGHT_POOL)effectCandidates.sort((a,b)=>b.userData.score-a.userData.score);
+    for(let i=0;i<LIGHT_POOL;i++){
+      const l=poolLights[i],src=effectCandidates[i];
+      if(!src){l.intensity=0;continue;}
+      l.position.set(src.userData.wx,src.userData.wy,src.userData.wz);l.color.copy(src.color);
+      l.intensity=src.intensity;l.distance=src.distance;l.decay=src.decay;
+    }
+  }
+  // Desempenho: Automático, Alto ou Leve. A cena parada é desenhada menos vezes por segundo.
+  const PERF_MODES={auto:{active:60,idle:30,map:4096,token:1024,rain:550},high:{active:0,idle:60,map:8192,token:1536,rain:550},light:{active:30,idle:15,map:2048,token:768,rain:260}};
+  const perf={mode:'auto',activeUntil:0,frames:0};
+  try{const saved=localStorage.getItem('garu-vtt-desempenho');if(PERF_MODES[saved])perf.mode=saved;}catch(_){}
+  const perfSettings=()=>PERF_MODES[perf.mode]||PERF_MODES.auto;
+  function markActivity(ms=1500){perf.activeUntil=Math.max(perf.activeUntil,performance.now()+ms);}
+  for(const type of ['pointerdown','pointermove','wheel','keydown','touchstart'])window.addEventListener(type,()=>markActivity(),{passive:true,capture:true});
+  document.addEventListener('visibilitychange',()=>markActivity());
+  function limitTexture(texture,maxSide=perfSettings().map){
+    const img=texture?.image,w=img?.naturalWidth||img?.width,h=img?.naturalHeight||img?.height;
+    const cap=Math.min(maxSide,renderer.capabilities.maxTextureSize||maxSide);
+    if(!w||!h||Math.max(w,h)<=cap)return texture;
+    const k=cap/Math.max(w,h),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+    const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,c.width,c.height);
+    texture.image=c;texture.needsUpdate=true;return texture;
+  }
   function stopD20Shot(now=performance.now()){
     if(d20Shot){
       const elapsed=Math.max(0,now-d20Shot.started);
@@ -3876,6 +3927,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
       texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       texture.wrapS = THREE.ClampToEdgeWrapping;
       texture.wrapT = THREE.ClampToEdgeWrapping;
+      limitTexture(texture);
       texture.needsUpdate = true;
       replaceTexture(texture, file.name);
       board.imageData = imageData;
@@ -4421,7 +4473,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     const originalWidth = image.naturalWidth;
     const originalHeight = image.naturalHeight;
     if (!originalWidth || !originalHeight) throw new Error('Imagem sem dimensões válidas.');
-    const reduction = Math.min(1, 1536 / Math.max(originalWidth, originalHeight));
+    const reduction = Math.min(1, perfSettings().token / Math.max(originalWidth, originalHeight));
     const canvas2d = document.createElement('canvas');
     canvas2d.width = Math.max(1, Math.round(originalWidth * reduction));
     canvas2d.height = Math.max(1, Math.round(originalHeight * reduction));
@@ -4648,7 +4700,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
       drop.userData.offset=i*.197;
       group.add(drop);drops.push(drop);
     }
-    const torchLight=new THREE.PointLight(0xffa44a,0,8.0,1.35);
+    const torchLight=new window.GaruEffectLight(0xffa44a,0,8.0,1.35);
     torchLight.position.set(0,.85,0);
     const torchRing=effectSprite('torch',radius*2.5);
     torchRing.position.y=.42;group.add(torchRing);
@@ -4765,7 +4817,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     const {pivot:frontArrowPivot,arrow:frontArrow}=token.kind==='character'
       ?createFrontArrow(radius,token.baseColor):{pivot:null,arrow:null};
     if(frontArrowPivot)group.add(frontArrowPivot);
-    const deathLight=new THREE.PointLight(0xffddba,0,token.size*5,2);deathLight.position.set(0,token.size*1.3,0);group.add(deathLight);
+    const deathLight=new window.GaruEffectLight(0xffddba,0,token.size*5,2);deathLight.position.set(0,token.size*1.3,0);group.add(deathLight);
     tokenVisuals.set(token.id, { group, base, portrait, sheet, prefabModel,ring, asset, label, groundMarker,torchPool,effects,frontArrow,deathLight,death:null,phase:tokenPhase(token.id),
       targetRotation:group.rotation.y, arrowColor:token.baseColor,portraitScale:token.portraitScale, portraitHeight:prefabModel?token.size*1.2:portrait.geometry.parameters.height });
     refreshTokenVisualState(token);
@@ -6193,6 +6245,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
         texture.colorSpace=THREE.SRGBColorSpace;
         texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
         texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;
+        limitTexture(texture);
         texture.needsUpdate=true;
         resolve(texture);
       },undefined,()=>reject(new Error('Não foi possível abrir a textura do mapa.')));
@@ -6615,10 +6668,21 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     setRenderScale(RENDER_OPTIONS[(i+1)%RENDER_OPTIONS.length]);
   }
   elements.renderCorner.addEventListener('click',cycleRenderScale);
+  const perfSelect=document.getElementById('vtt-performance');
+  function applyPerfMode(mode,{save=true}={}){
+    if(!PERF_MODES[mode])mode='auto';
+    perf.mode=mode;perfSelect.value=mode;
+    if(save)try{localStorage.setItem('garu-vtt-desempenho',mode);}catch(_){}
+    scene.getObjectByName('GARU_RAIN_2D_STREAKS')?.geometry.setDrawRange(0,perfSettings().rain);
+    if(mode==='light'&&settings.retroScale>.75)setRenderScale(.75);
+    markActivity();
+  }
+  perfSelect.addEventListener('change',()=>applyPerfMode(perfSelect.value));
   try{
     const saved=Number(localStorage.getItem('garu-vtt-render-scale-v58'));
     if(RENDER_OPTIONS.includes(saved))setRenderScale(saved);
   }catch(_){}
+  applyPerfMode(perf.mode,{save:false});
   // Renderização interna: 100%, 75%, 50% ou 25% da largura e altura. --------------------------------------------------
   function resize() {
     const w = Math.max(1, Math.floor(elements.view.clientWidth));
@@ -7107,9 +7171,57 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
       const signal=document.createElement('span');signal.className='vtt-member-dot';
       signal.dataset.connected=String(p.connected);
       const label=document.createElement('span');
-      label.textContent=p.name+(p.role==='host'?' · Anfitrião':'')+(p.connected?'':' · offline');
-      li.append(signal,label);elements.netMembers.append(li);
+      label.textContent=p.name+(p.role==='host'?' · Mestre':'')+(p.connected?'':' · offline');
+      li.append(signal,label);
+      if(multiplayer.role==='host'&&p.role!=='host'){
+        const actions=document.createElement('span');actions.className='vtt-member-actions';
+        for(const [text,title,ban] of [['Remover','Remover da mesa',false],['Bloquear','Remover e impedir que volte',true]]){
+          const b=document.createElement('button');b.type='button';b.textContent=text;b.title=title;
+          b.addEventListener('click',async()=>{
+            if(!confirm((ban?'Bloquear ':'Remover ')+p.name+'?'))return;
+            try{await netRequest('room:member:kick',{memberId:p.id,ban});}catch(e){showToast(e.message);}
+          });
+          actions.append(b);
+        }
+        li.append(actions);
+      }
+      elements.netMembers.append(li);
     }
+  }
+  const hostTools=document.getElementById('vtt-room-host-tools');
+  const requestList=document.getElementById('vtt-room-requests');
+  const requestLabel=document.getElementById('vtt-room-requests-label');
+  const tunnelRetry=document.getElementById('vtt-tunnel-retry');
+  const knownRequests=new Set();
+  function netRenderRequests(list){
+    requestList.replaceChildren();
+    const items=multiplayer.role==='host'?(list||[]):[];
+    requestLabel.hidden=!items.length;
+    for(const r of items){
+      if(!knownRequests.has(r.id)){knownRequests.add(r.id);showToast(('Pedido de entrada: '+r.name).slice(0,60));}
+      const li=document.createElement('li');li.className='vtt-member';
+      const label=document.createElement('span');label.textContent=r.name;
+      const actions=document.createElement('span');actions.className='vtt-member-actions';
+      for(const [text,op] of [['Aprovar','room:request:approve'],['Recusar','room:request:deny']]){
+        const b=document.createElement('button');b.type='button';b.textContent=text;
+        if(op==='room:request:approve')b.className='vtt-action-primary';
+        b.addEventListener('click',async()=>{b.disabled=true;try{await netRequest(op,{requestId:r.id});}catch(e){showToast(e.message);b.disabled=false;}});
+        actions.append(b);
+      }
+      li.append(label,actions);requestList.append(li);
+    }
+  }
+  function netShowInvite(){
+    const isHost=multiplayer.role==='host';
+    const field=elements.netInvite.closest('.vtt-field');
+    if(field)field.hidden=!isHost;
+    elements.netCopy.hidden=!isHost;hostTools.hidden=!isHost;
+    if(!isHost)return;
+    const t=multiplayer.tunnel||{};
+    elements.netInvite.value=t.link||'';
+    elements.netInvite.placeholder={conectando:'Gerando link…',falhou:'Sem conexão com a internet',indisponivel:'Link indisponível nesta instalação',desligado:'Link desligado'}[t.state]||'';
+    elements.netCopy.disabled=!t.link;
+    tunnelRetry.hidden=!(t.state==='falhou'||t.state==='desligado');
   }
   function netRefreshUI(){
     const active=Boolean(multiplayer.roomId);
@@ -7121,9 +7233,10 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     elements.netCreate.disabled=active||!multiplayer.connected||multiplayer.joinPending;
     elements.netJoin.disabled=active||!multiplayer.connected||multiplayer.joinPending;
     elements.netLeave.disabled=!active;
+    elements.netLeave.hidden=multiplayer.role==='host';
     elements.netClose.hidden=!active||multiplayer.role!=='host';
     const connection=multiplayer.socket?.connected;
-    elements.netState.textContent=!connection?'Servidor desconectado — execute INICIAR_VTT.bat ou iniciar_vtt.sh':
+    elements.netState.textContent=!connection?'Sem conexão com o servidor':
       !active?'Servidor conectado · modo local':multiplayer.paused?'Sala pausada · anfitrião ausente':
       multiplayer.role==='host'?'Sala online · anfitrião':'Sala online · participante';
     elements.netState.dataset.state=live?'online':connection?'idle':'offline';
@@ -7146,22 +7259,6 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     elements.timeOfDay.disabled=!hostAllowed;
     const selected=selectedTokenId&&tokenRecords.get(selectedTokenId);
     elements.quickRotateLeft.disabled=elements.quickRotateRight.disabled=Boolean(selected?.locked)||!!active&&!live;
-  }
-  async function netInvitation(roomId){
-    let origin=window.location.origin;
-    if(/localhost|127\.0\.0\.1/.test(location.hostname)){
-      try{
-        const response=await fetch('/api/network');
-        const info=await response.json();
-        const lan=info.addresses.find(x=>/^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(x))||info.addresses[0];
-        if(info.publicUrl)origin=info.publicUrl;
-        else if(lan)origin=location.protocol+'//'+lan+':'+location.port;
-      }catch(_){}
-    }
-    const url=new URL('/',origin);
-    url.searchParams.set('room',roomId);
-    elements.netInvite.value=url.href;
-    multiplayer.lastInvitation=url.href;
   }
   function netStoreCredentials(){
     if(!multiplayer.roomId)return;
@@ -7201,7 +7298,9 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     diceManager?.refresh();
     netRenderMembers(result.participants);
     chatReplace(result.chat||[]);
-    await netInvitation(result.roomId);
+    multiplayer.invite=result.invite||multiplayer.invite||null;
+    if(result.tunnel)multiplayer.tunnel=result.tunnel;
+    netShowInvite();
     // Mantém o código na URL do anfitrião para permitir reconexão após recarregar a página.
     try{
       const page=new URL(location.href);page.searchParams.set('room',result.roomId);
@@ -7240,9 +7339,15 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
       if(!multiplayer.roomId){
         try{multiplayer.localBackup=snapshotSession();}catch(_){multiplayer.localBackup=null;}
       }
-      const result=await netRequest('room:join',{roomId:id,name,hostKey:creds.hostKey,memberSecret:creds.memberSecret});
+      let result=await netRequest('room:join',{roomId:id,name,hostKey:creds.hostKey,memberSecret:creds.memberSecret});
+      if(result.pending){
+        elements.netState.textContent='Aguardando o mestre aprovar';
+        joinError.textContent='Aguardando o mestre aprovar a entrada.';
+        result=await new Promise((resolve,reject)=>{multiplayer.joinWaiter={resolve,reject};});
+        multiplayer.joinWaiter=null;
+      }
       multiplayer.hostKey=creds.hostKey||null;
-      multiplayer.memberSecret=creds.memberSecret||null;
+      multiplayer.memberSecret=result.memberSecret||creds.memberSecret||null;
       await netCreatedOrJoined(result,{joining:true});
       void 0;
     }catch(e){showToast('Não foi possível entrar: '+e.message);joinError.textContent=e.message;return false;}
@@ -7260,7 +7365,8 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     multiplayer.revision=0;multiplayer.paused=false;multiplayer.assets.clear();multiplayer.owners.clear();multiplayer.participants=[];
     chatReplace([]);document.getElementById('garg-disconnect').hidden=true;
     multiplayer.tokenImages=new Map();multiplayer.mapImageId=null;multiplayer.locks.clear();multiplayer.localBackup=null;
-    multiplayer.hostKey=null;multiplayer.memberSecret=null;
+    multiplayer.hostKey=null;multiplayer.memberSecret=null;multiplayer.invite=null;multiplayer.tunnel=null;
+    netRenderRequests([]);
     diceManager?.destroyAll();applyCombatSnapshot({combat:combatRules.empty()});
     try{
       const url=new URL(location.href);
@@ -7390,6 +7496,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
   }
   function resetCameraForBoardAfterMap(){const g=cameraView.goal;g.target.set(0,0,0);g.radius=cameraView.fitRadius;cameraView.current.target.copy(g.target);cameraView.current.radius=g.radius;}
   function netHandleMutation(msg){
+    markActivity(msg?.type==='dice:roll'?5000:2500);
     multiplayer.queue=multiplayer.queue.then(()=>netApplyDelta(msg)).catch(err=>{
       console.warn('[GARU VTT] Sincronização:',err);
       netResync();
@@ -7421,9 +7528,16 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     submit.disabled=false;
   });
   function initializeMultiplayer(){
+    const masterApp=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    const hideBlock=el=>{const box=el?.closest('.vtt-field')||el;if(box)box.hidden=true;};
+    if(masterApp){hideBlock(elements.netRoomJoinId);elements.netJoin.hidden=true;host.querySelector('.vtt-network-divider')?.setAttribute('hidden','');}
+    else{hideBlock(elements.netRoomName);elements.netCreate.hidden=true;host.querySelector('.vtt-network-divider')?.setAttribute('hidden','');}
     multiplayer.ready=true;
     elements.netRoomName.value=sessionState.name;
     const invitation=new URLSearchParams(location.search).get('room');
+    const startParams=new URLSearchParams(location.search);
+    let autoOnline=masterApp&&startParams.get('modo')==='online';
+    if(startParams.has('modo')){startParams.delete('modo');const q=startParams.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);}
     if(invitation){
       elements.netRoomJoinId.value=invitation;
       elements.accordionMultiplayer.open=true;
@@ -7456,9 +7570,14 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
         const creds=netReadCredentials(invitation);
         if(creds.name)netJoinRoom(invitation,true);
         else {elements.netState.textContent='Convite recebido. Informe seu nome para entrar.';openJoinDialog(invitation);}
+      }else if(autoOnline){
+        autoOnline=false;
+        elements.accordionMultiplayer.open=true;
+        openWorkspace('multiplayer');
+        netCreateRoom();
       }
     });
-    socket.on('disconnect',()=>{multiplayer.connected=false;if(tokenDrag)cancelTokenDrag();netRefreshUI();if(multiplayer.roomId)showDisconnect();});
+    socket.on('disconnect',()=>{multiplayer.connected=false;if(multiplayer.joinWaiter){multiplayer.joinWaiter.reject(new Error('Conexão perdida.'));multiplayer.joinWaiter=null;}if(tokenDrag)cancelTokenDrag();netRefreshUI();if(multiplayer.roomId)showDisconnect();});
     socket.on('room:members',({participants,paused})=>{
       multiplayer.paused=paused;
       netRenderMembers(participants);netRefreshUI();
@@ -7475,6 +7594,22 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     socket.on('room:locks:reset',()=>{multiplayer.locks.clear();renderTokenList();});
     socket.on('room:closed',()=>{showToast('O anfitrião encerrou esta sala.');netLeaveRoom({closed:true});});
     socket.on('room:replaced',()=>{showToast('Esta sessão foi aberta em outra aba.');netLeaveRoom({closed:true});});
+    socket.on('room:tunnel',info=>{multiplayer.tunnel=info;netShowInvite();if(info?.changed&&info.link)showToast('O link mudou. Mande o novo aos jogadores.');});
+    socket.on('room:requests',list=>netRenderRequests(list));
+    socket.on('room:join:approved',res=>{
+      const w=multiplayer.joinWaiter;
+      if(w)w.resolve(res);
+      else{multiplayer.memberSecret=res.memberSecret||null;netCreatedOrJoined(res,{joining:true}).catch(e=>showToast(e.message));}
+    });
+    socket.on('room:join:denied',({reason}={})=>{
+      const w=multiplayer.joinWaiter;multiplayer.joinWaiter=null;
+      if(w)w.reject(new Error(reason||'Pedido recusado.'));else showToast(reason||'Pedido recusado.');
+    });
+    socket.on('room:kicked',({banned}={})=>{
+      showToast(banned?'Você foi bloqueado nesta mesa.':'Você foi removido da mesa.');
+      try{sessionStorage.removeItem('garu-vtt-room-'+multiplayer.roomId);}catch(_){}
+      netLeaveRoom({closed:true});
+    });
     netRefreshUI();
   }
   elements.editOwner.addEventListener('change',async()=>{
@@ -7507,6 +7642,14 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
   function hideDisconnect(){disconnectDialog.hidden=true;}
   document.getElementById('garg-disconnect-close').addEventListener('click',hideDisconnect);
   elements.netCreate.addEventListener('click',netCreateRoom);
+  document.getElementById('vtt-invite-rotate').addEventListener('click',async()=>{
+    if(!confirm('Gerar um novo convite? O link atual deixa de funcionar.'))return;
+    try{const res=await netRequest('room:invite:rotate');multiplayer.tunnel=res.tunnel;netShowInvite();showToast('Novo convite gerado.');}
+    catch(e){showToast(e.message);}
+  });
+  tunnelRetry.addEventListener('click',async()=>{
+    try{const res=await netRequest('room:tunnel:restart');multiplayer.tunnel=res.tunnel;netShowInvite();}catch(e){showToast(e.message);}
+  });
   elements.netJoin.addEventListener('click',()=>netJoinRoom());
   elements.netLeave.addEventListener('click',()=>netLeaveRoom());
   elements.netClose.addEventListener('click',async()=>{
@@ -7524,6 +7667,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
   });
   // API de inspeção, sem acesso aos objetos WebGL.
   window.GaruVTTStage6Polish=Object.freeze({
+    getRenderStats:()=>({frames:perf.frames,mode:perf.mode,scale:settings.retroScale,drawCalls:renderer.info.render.calls,programs:renderer.info.programs?.length||0,pointLights:scene.children.filter(o=>o.isPointLight).length}),
     getTokenStates:()=>[...tokenRecords.values()].map(t=>({id:t.id,name:t.name,kind:t.kind||'character',category:t.category,prefab:t.prefab,locked:t.locked,gridX:t.gridX,gridY:t.gridY,
       rotation:t.rotation,portraitScale:t.portraitScale,deathStyle:t.deathStyle,...Object.fromEntries(Object.keys(DEFAULT_TOKEN_FLAGS).map(k=>[k,t[k]]))})),
     getActiveWorkspace:()=>activeWorkspace,
@@ -7755,7 +7899,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     const entry={window:viewer,channel:null};
     if('BroadcastChannel' in window){
       entry.channel=new BroadcastChannel('garu-vtt-display-'+id);
-      entry.channel.onmessage=e=>handleDisplayMessage(e.data);
+      entry.channel.onmessage=e=>{markActivity(2500);handleDisplayMessage(e.data);};
     }
     displayBridge.windows.set(id,entry);
     void 0;
@@ -7800,7 +7944,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     elements.canvas.setAttribute('aria-label','Visualização do tabuleiro com câmera independente');
     if(displayBridge.id&&'BroadcastChannel' in window){
       displayBridge.channel=new BroadcastChannel('garu-vtt-display-'+displayBridge.id);
-      displayBridge.channel.onmessage=e=>handleDisplayMessage(e.data);
+      displayBridge.channel.onmessage=e=>{markActivity(2500);handleDisplayMessage(e.data);};
     }
     refreshDisplayCameraControls();
     document.title='gargoyleVTT — Janela de exibição';
@@ -7809,7 +7953,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
   // Fachada restrita para o módulo de fichas. Não expõe WebSocket nem objetos WebGL diretamente.
   window.GargoyleVTTBridge=Object.freeze({
     closeDrawerForInspector:()=>{if(matchMedia('(max-width:1250px)').matches)setPanel(false);},
-    network:()=>({roomId:multiplayer.roomId,role:multiplayer.role,memberId:multiplayer.memberId,
+    network:()=>({roomId:multiplayer.roomId,role:multiplayer.role,memberId:multiplayer.memberId,memberSecret:multiplayer.memberSecret,
       connected:multiplayer.connected,paused:multiplayer.paused,participants:multiplayer.participants}),
     request:(op,payload)=>netRequest(op,op==='room:sheet:roll'?{...payload,style:diceManager?.getStyle()}:payload),
     selected:()=>selectedTokenId,
@@ -7856,7 +8000,7 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     diceManager=window.GaruDiceSystem.create({
       THREE,scene,camera,board,host,view:elements.view,floorY:settings.gridHeight+.08,
       displayMode:isDisplayWindow,
-      onPrepareRoll:()=>{if(d20Shot){stopD20Shot();updateCamera(0);camera.updateMatrixWorld(true);}},
+      onPrepareRoll:()=>{markActivity(5000);if(d20Shot){stopD20Shot();updateCamera(0);camera.updateMatrixWorld(true);}},
       online:()=>({roomId:multiplayer.roomId,memberId:multiplayer.memberId,
         role:multiplayer.role,connected:multiplayer.connected,paused:multiplayer.paused}),
       sendRequest:(event,data)=>netRequest(event,data),
@@ -7886,9 +8030,24 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     console.error('[GARU VTT] Inicialização:',error);
     initializeMultiplayer();
   });
-  let lastFrame = performance.now();
+  let lastFrame = performance.now(),frameEma=16,slowSince=0,lastAutoDrop=0;
+  function perfAutoTune(now,elapsed,busy,target){
+    if(perf.mode==='high'||!busy||!target||document.hidden)return;
+    frameEma=frameEma*.9+elapsed*.1;
+    if(frameEma<1330/target){slowSince=0;return;}
+    if(!slowSince){slowSince=now;return;}
+    if(now-slowSince<4000||now-lastAutoDrop<20000)return;
+    const i=RENDER_OPTIONS.indexOf(settings.retroScale);
+    if(i>=0&&i<2){setRenderScale(RENDER_OPTIONS[i+1]);showToast('Resolução reduzida para manter a fluidez.');lastAutoDrop=now;}
+    slowSince=0;
+  }
   function render(now) {
-    const dt = Math.min(0.05, (now - lastFrame) * 0.001);
+    requestAnimationFrame(render);
+    const busy=now<perf.activeUntil||!!d20Shot||['orbit','tour','dynamic'].includes(cameraLock.mode);
+    const target=busy?perfSettings().active:perfSettings().idle;
+    const elapsed=now-lastFrame;
+    if(target&&elapsed<1000/target-1.5)return;
+    const dt = Math.min(0.05, elapsed * 0.001);
     lastFrame = now;
     // Cada renderizador atualiza sua câmera localmente, sem copiar quadros da outra janela.
     if(!d20Shot)updateCameraLock(dt,now);
@@ -7902,8 +8061,10 @@ window.GaruPrefabs=Object.freeze({definitions,canvasFor,create,isMarker:key=>!!d
     camera.updateMatrixWorld(true);
     updateMovementTiles();
     updateRuler();
+    updateEffectLights();
     renderer.render(scene, camera);
-    requestAnimationFrame(render);
+    perf.frames++;
+    perfAutoTune(now,elapsed,busy,target);
   }
   requestAnimationFrame(render);
 })();
@@ -8344,7 +8505,8 @@ async function importPdf(file,targetId){
  if(previous&&!meCanEdit(previous))throw Error('Sem permissão para substituir.');
  if(online()&&(!bridge.network().connected||bridge.network().paused))throw Error('A sala está desconectada.');
  pdfStatus('Lendo os campos do PDF…');
- const res=await fetch('/api/sheet/parse',{method:'POST',headers:{'Content-Type':'application/pdf','X-Sheet-Filename':encodeURIComponent(file.name)},body:file});
+ const pdfHeaders={'Content-Type':'application/pdf','X-Sheet-Filename':encodeURIComponent(file.name)};if(bridge.network().memberSecret)pdfHeaders['X-Garu-Member']=bridge.network().memberSecret;
+ const res=await fetch('/api/sheet/parse',{method:'POST',headers:pdfHeaders,body:file});
  let payload;try{payload=await res.json();}catch(_){throw Error('Não foi possível ler o PDF. Inicie o VTT por INICIAR_MESA_ONLINE.bat.');}
  if(!res.ok||!payload?.sheet)throw Error(payload?.error||'PDF não pôde ser importado.');
  const doc=payload.sheet;

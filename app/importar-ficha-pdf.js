@@ -42,7 +42,7 @@ function collectFields(buffer){
   let text;try{text=zlib.inflateSync(data,{maxOutputLength:MAX_STREAM}).toString('latin1');}catch(_){continue;}
   decoded+=text.length;if(decoded>MAX_DECODED)throw Error('PDF possui conteúdo descompactado acima do limite.');chunks.push(text);
  }
- const fields={};for(const source of chunks){namePattern.lastIndex=0;const all=[...source.matchAll(namePattern)];
+ const fields={};for(const source of chunks){namePattern.lastIndex=0;const all=[];for(const m of source.matchAll(namePattern)){all.push(m);if(all.length>=5000)break;}
   for(let i=0;i<all.length;i++){
    const m=all[i];const key=decodePdfString(m[1]).trim();
    const next=all[i+1]?.index??source.length;
